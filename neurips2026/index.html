@@ -60,7 +60,7 @@ a{color:var(--accent)}
 .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 .tabs .n{font-family:var(--f-mono);font-size:.75rem;color:var(--faint);margin-left:5px}
 .tabs{flex-wrap:wrap}
-.tabs .sec2{display:none;font-size:.88rem}
+.tabs .sec2{font-size:.88rem}
 .tabs.showmore .sec2{display:inline-block}
 .tabs .morebtn{border:0;background:none;padding:9px 12px 10px;color:var(--accent);font-weight:500}
 .prepchip{border:1px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:4px;padding:1px 7px;font-family:var(--f-mono);font-size:.68rem;cursor:pointer}
@@ -354,15 +354,14 @@ details.vcard[open] summary{margin-bottom:6px}
     <span class="sync" id="sync">Saved in this browser</span>
   </div>
   <nav class="tabs gutter" role="tablist" id="tabs">
-    <button role="tab" data-tab="day" aria-selected="true">Day by day</button>
-    <button role="tab" data-tab="schedule" aria-selected="false">My schedule</button>
+    <button role="tab" data-tab="all" aria-selected="true">All papers<span class="n" id="n-all"></span></button>
+    <button role="tab" data-tab="day" aria-selected="false">Day by day</button>
+    <button role="tab" data-tab="events" aria-selected="false">Talks, tutorials &amp; workshops<span class="n" id="n-events"></span></button>
     <button role="tab" data-tab="prep" aria-selected="false">Prep<span class="n" id="n-prep"></span></button>
     <button role="tab" data-tab="notes" aria-selected="false">Takeaways<span class="n" id="n-notes"></span></button>
+    <button role="tab" data-tab="schedule" aria-selected="false">My schedule</button>
+    <button role="tab" data-tab="saved" aria-selected="false">Saved<span class="n" id="n-saved"></span></button>
     <button role="tab" data-tab="venue" aria-selected="false">Venue map</button>
-    <button class="morebtn" id="moreTabs" aria-expanded="false">More ▾</button>
-    <button role="tab" class="sec2" data-tab="all" aria-selected="false">All papers<span class="n" id="n-all"></span></button>
-    <button role="tab" class="sec2" data-tab="events" aria-selected="false">Talks, tutorials &amp; workshops<span class="n" id="n-events"></span></button>
-    <button role="tab" class="sec2" data-tab="saved" aria-selected="false">Saved<span class="n" id="n-saved"></span></button>
   </nav>
 </header>
 
@@ -499,7 +498,7 @@ const LS = {
   set(k, v){ try { localStorage.setItem("atlas:"+k, JSON.stringify(v)); } catch {} }
 };
 const state = {
-  tab: LS.get("tab2","day"), q:"", topicsOn: (() => { const sv = LS.get("topicsOn3", {}); return Object.fromEntries(TOPICS.map(t=>[t.id, sv[t.id] ?? true])); })(), catFilter:"",
+  tab: "all", q:"", topicsOn: (() => { const sv = LS.get("topicsOn3", {}); return Object.fromEntries(TOPICS.map(t=>[t.id, sv[t.id] ?? true])); })(), catFilter:"",
   onlyTopic: null, kw: LS.get("kw",""), types: new Set(), days: new Set(), session:"", hideVisited:false, sort:"score", limit:50, open:null,
   evGroup:"", compGroup:"", compJobsOnly:false, compUK: LS.get("compUK", false), faOpen: new Set(), faAll: LS.get("faAll", false), day: LS.get("day",""), dayGroups: new Set(), dayMatchOnly:false, expanded: new Set()
 };
@@ -722,7 +721,7 @@ function activeFilterChips(){
 }
 function sortControl(){
   return `<label class="sort">Sort <select id="sort">
-    <option value="score"${state.sort==="score"?" selected":""}>Relevance to me</option>
+    <option value="score"${state.sort==="score"?" selected":""}>Relevance to topics</option>
     <option value="time"${state.sort==="time"?" selected":""}>Time</option>
     <option value="title"${state.sort==="title"?" selected":""}>Title</option></select></label>`;
 }
@@ -1309,7 +1308,7 @@ function renderVenue(){
 }
 
 /* ---------- Main render ---------- */
-function render(){ if (["ask","recs","foryou","companies"].includes(state.tab)) state.tab = "day";
+function render(){ if (["ask","recs","foryou","companies"].includes(state.tab)) state.tab = "all";
   if (!DATA) return;
   const main = $("#main"), re = hlRegex();
   let html = "";
@@ -1350,7 +1349,7 @@ function render(){ if (["ask","recs","foryou","companies"].includes(state.tab)) 
     else arr.sort((a,b)=>(a.start||"").localeCompare(b.start||""));
     html = `<div class="listhead"><div><h2>Talks, tutorials &amp; workshops</h2><p>Invited talks, tutorials, workshops, competitions, oral sessions, expo and community events in Sydney, with time and room. <span class="mono">${arr.length} shown</span></p></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><label class="sort">Kind <select id="evGroup"><option value="">Everything</option>${GROUPS.filter(g=>g.id!=="poster").map(g=>`<option value="${g.id}"${g.id===state.evGroup?" selected":""}>${esc(g.label)}</option>`).join("")}</select></label>
-      <label class="sort">Sort <select id="sort"><option value="time"${state.sort!=="score"?" selected":""}>Time</option><option value="score"${state.sort==="score"?" selected":""}>Relevance to me</option></select></label></div></div>
+      <label class="sort">Sort <select id="sort"><option value="time"${state.sort!=="score"?" selected":""}>Time</option><option value="score"${state.sort==="score"?" selected":""}>Relevance to topics</option></select></label></div></div>
       ${arr.length ? `<div class="list">${arr.map(e=>eventCard(e)).join("")}</div>` : `<div class="empty"><b>No events match</b>Try another kind or clear the search.</div>`}`;
   }
   main.innerHTML = html;
@@ -1599,7 +1598,7 @@ function toast(t){ $("#toastRoot").innerHTML = `<div class="toast" role="status"
 
 /* ---------- Events ---------- */
 function syncMore(){ const b = document.querySelector(`#tabs [data-tab="${state.tab}"]`); if (b && b.classList.contains("sec2")) { $("#tabs").classList.add("showmore"); $("#moreTabs").textContent = "Less ▴"; } }
-function setTab(t){ if (["ask","recs","foryou","companies"].includes(t)) t = "day"; state.tab = t; setTimeout(syncMore); state.limit = 50; LS.set("tab2", t); document.querySelectorAll("#tabs [data-tab]").forEach(b=>b.setAttribute("aria-selected", b.dataset.tab===t)); render(); window.scrollTo({top:0}); }
+function setTab(t){ if (["ask","recs","foryou","companies"].includes(t)) t = "all"; state.tab = t; setTimeout(syncMore); state.limit = 50; LS.set("tab2", t); document.querySelectorAll("#tabs [data-tab]").forEach(b=>b.setAttribute("aria-selected", b.dataset.tab===t)); render(); window.scrollTo({top:0}); }
 function toggleStar(k){
   const now = !getItem(k)?.saved;
   setItem(k, {saved: now, kind:k[0], id:k.slice(1)});
