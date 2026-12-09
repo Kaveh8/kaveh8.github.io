@@ -1434,11 +1434,9 @@ function refreshStars(){
 }
 function updateCounts(){
   if (!DATA) return;
-  $("#n-foryou").textContent = P.filter(isForYou).length.toLocaleString();
   $("#n-all").textContent = P.length.toLocaleString();
   $("#n-saved").textContent = [...items.values()].filter(i=>i.saved).length || "";
   $("#n-events").textContent = E.length;
-  if (COMP) $("#n-comp").textContent = COMP.companies.length;
   $("#n-prep").textContent = ((DATA.prep || {}).preps || []).length || "";
   $("#n-notes").textContent = ((DATA.notes || {}).notes || []).length || "";
 }
