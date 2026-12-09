@@ -1,0 +1,1716 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>NeurIPS 2026 Sydney · Paper Atlas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230d6e62'/%3E%3Cstop offset='1' stop-color='%237a4ab3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23fff' stroke-opacity='.35' stroke-width='2'/%3E%3Cpath d='M32 9 L37 27 L55 32 L37 37 L32 55 L27 37 L9 32 L27 27 Z' fill='%23fff'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23fbe7a6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Vazirmatn:wght@400;600&display=swap">
+<style>
+/* Layout: sticky search bar + tabs, filter rail on the left, list or day timeline in the middle, detail drawer slides over from the right. */
+:root{
+  --bg:#f3f5f4; --surface:#ffffff; --sunken:#e8ecea; --line:#d5dcd9; --ink:#14211f; --muted:#5a6a66; --faint:#8a9894;
+  --accent:#0d6e62; --accent-ink:#ffffff; --accent-soft:#d6ebe6; --mark:#fbe7a6; --mark-ink:#3b2f00;
+  --oral:#a3361f; --spot:#7a4ab3; --star:#d08a00; --now:#c2410c; --now-soft:#fde8dc;
+  --t-bio:#2f8a3e; --t-dyn:#c2410c; --t-xai:#7c3aed; --t-ot:#1d63c7; --t-flow:#0e8a8a; --t-ode:#b45309; --t-diff:#be3a6a; --t-mine:#0d6e62;
+  --g-poster:#0d6e62; --g-oral:#a3361f; --g-tut:#1d63c7; --g-talk:#7c3aed; --g-ws:#b45309; --g-expo:#5a6a66; --g-comm:#2f8a3e; --g-social:#be3a6a;
+  --shadow:0 10px 40px rgba(16,40,36,.18);
+  --f-display:"Literata",Georgia,"Times New Roman",serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --f-fa:"Vazirmatn",Tahoma,"Geeza Pro",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1514; --surface:#161e1c; --sunken:#1d2725; --line:#2a3633; --ink:#e3ebe8; --muted:#9aaba6; --faint:#6d7e79;
+  --accent:#4fc1ad; --accent-ink:#06201b; --accent-soft:#18332e; --mark:#5a4a12; --mark-ink:#fff3c4;
+  --oral:#f08a6f; --spot:#c3a2f0; --star:#f4b42f; --now:#fb8a4c; --now-soft:#3a2216;
+  --t-bio:#6fcf7d; --t-dyn:#fb8a4c; --t-xai:#b496ff; --t-ot:#76a9f5; --t-flow:#4fd0d0; --t-ode:#e9a54a; --t-diff:#f283ad; --t-mine:#4fc1ad;
+  --g-poster:#4fc1ad; --g-oral:#f08a6f; --g-tut:#76a9f5; --g-talk:#b496ff; --g-ws:#e9a54a; --g-expo:#9aaba6; --g-comm:#6fcf7d; --g-social:#f283ad;
+  --shadow:0 10px 40px rgba(0,0,0,.5); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1514; --surface:#161e1c; --sunken:#1d2725; --line:#2a3633; --ink:#e3ebe8; --muted:#9aaba6; --faint:#6d7e79;
+  --accent:#4fc1ad; --accent-ink:#06201b; --accent-soft:#18332e; --mark:#5a4a12; --mark-ink:#fff3c4;
+  --oral:#f08a6f; --spot:#c3a2f0; --star:#f4b42f; --now:#fb8a4c; --now-soft:#3a2216;
+  --t-bio:#6fcf7d; --t-dyn:#fb8a4c; --t-xai:#b496ff; --t-ot:#76a9f5; --t-flow:#4fd0d0; --t-ode:#e9a54a; --t-diff:#f283ad; --t-mine:#4fc1ad;
+  --g-poster:#4fc1ad; --g-oral:#f08a6f; --g-tut:#76a9f5; --g-talk:#b496ff; --g-ws:#e9a54a; --g-expo:#9aaba6; --g-comm:#6fcf7d; --g-social:#f283ad;
+  --shadow:0 10px 40px rgba(0,0,0,.5); color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+.mono{font-family:var(--f-mono)}
+.gutter{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* Top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:12px 8px;max-width:1500px;margin:0 auto}
+.brand{display:flex;flex-direction:column;gap:4px;margin-right:10px;flex:0 0 auto}
+.brand b{font-family:var(--f-display);font-size:1.2rem;font-weight:700;line-height:1.25;letter-spacing:-.01em;white-space:nowrap}
+.brand span{font-family:var(--f-mono);font-size:.66rem;line-height:1.3;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.top-row{row-gap:10px}
+.search{flex:1 1 320px;min-width:0;position:relative}
+.search input{width:100%;padding:10px 12px 10px 36px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--faint)}
+.sync{font-size:.75rem;color:var(--faint);font-family:var(--f-mono)}
+.tabs{display:flex;gap:2px;overflow-x:auto;max-width:1500px;margin:0 auto;scrollbar-width:none}
+.tabs button{border:0;background:none;padding:9px 12px 10px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.tabs .n{font-family:var(--f-mono);font-size:.75rem;color:var(--faint);margin-left:5px}
+.tabs{flex-wrap:wrap}
+.tabs .sec2{display:none;font-size:.88rem}
+.tabs.showmore .sec2{display:inline-block}
+.tabs .morebtn{border:0;background:none;padding:9px 12px 10px;color:var(--accent);font-weight:500}
+.prepchip{border:1px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:4px;padding:1px 7px;font-family:var(--f-mono);font-size:.68rem;cursor:pointer}
+.ptopic{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:4px}
+.ptopic b.code{font-family:var(--f-mono);font-size:.75rem;color:var(--accent);margin-right:6px}
+.ptopic .sub{font-size:.85rem;color:var(--muted)}
+.ptopic .msg{border:0;padding:0;background:none;max-width:78ch;font-size:.94rem}
+
+/* Body grid */
+.wrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;max-width:1500px;margin:0 auto;padding-block:20px 60px}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 118px);align-self:start;max-height:calc(100vh - 140px);overflow:auto;display:flex;flex-direction:column;gap:20px;padding-right:4px}
+.rail h3{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;font-weight:600}
+.topics{display:flex;flex-direction:column;gap:4px}
+.topic{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;font-size:.88rem}
+.topic:hover{background:var(--sunken)}
+.topic .sw{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.topic[aria-pressed="false"]{color:var(--faint)}
+.topic[aria-pressed="false"] .sw{background:transparent;border:1.5px solid var(--c)}
+.topic .cnt{font-family:var(--f-mono);font-size:.72rem;color:var(--faint)}
+.kw{display:flex;flex-direction:column;gap:6px}
+.kw input,.rail select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.hint{font-size:.75rem;color:var(--faint);margin:0}
+.checks{display:flex;flex-wrap:wrap;gap:6px}
+.chipbtn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 10px;font-size:.8rem;color:var(--muted)}
+.chipbtn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.railfoot{font-size:.75rem;color:var(--faint);line-height:1.5}
+.iconbtn.filters-toggle{display:none}
+
+/* List */
+.main{min-width:0;display:flex;flex-direction:column;gap:14px}
+.listhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.listhead h2{font-family:var(--f-display);font-size:1.5rem;margin:0;font-weight:600;text-wrap:balance}
+.listhead p{margin:4px 0 0;color:var(--muted);font-size:.9rem;max-width:70ch}
+.sort{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted)}
+.sort select{padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.active-filters{display:flex;flex-wrap:wrap;gap:6px}
+.af{display:inline-flex;gap:6px;align-items:center;font-size:.8rem;background:var(--sunken);border:0;border-radius:999px;padding:4px 10px}
+.list{display:flex;flex-direction:column;gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;cursor:pointer}
+.card:hover{border-color:var(--faint)}
+.card.open{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-family:var(--f-mono);font-size:.74rem;color:var(--muted)}
+.meta .where{color:var(--ink)}
+.badge{font-family:var(--f-mono);font-size:.68rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:4px;border:1px solid currentColor;white-space:nowrap}
+.badge.O{color:var(--oral)} .badge.S{color:var(--spot)} .badge.P{color:var(--faint)}
+.badge.g{color:var(--gc)}
+.card h4{grid-column:1;font-family:var(--f-display);font-size:1.07rem;line-height:1.35;margin:2px 0 0;font-weight:600;text-wrap:pretty}
+.authors{grid-column:1;font-size:.85rem;color:var(--muted)}
+.snip{grid-column:1/-1;font-size:.88rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:2px 0 0}
+.tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;color:var(--muted)}
+.tag::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c)}
+.score{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:.72rem;color:var(--faint);margin-right:4px}
+.score i{display:block;width:44px;height:5px;border-radius:3px;background:var(--sunken);overflow:hidden}
+.score i b{display:block;height:100%;background:var(--accent)}
+.star{grid-column:2;grid-row:1/3;align-self:start;border:1px solid var(--line);background:var(--surface);border-radius:8px;width:38px;height:38px;display:grid;place-items:center;color:var(--faint)}
+.star[aria-pressed="true"]{color:var(--star);border-color:var(--star)}
+.star svg{width:18px;height:18px}
+.more{align-self:center;border:1px solid var(--line);background:var(--surface);padding:9px 18px;border-radius:8px;font-weight:500}
+.empty{padding:40px 20px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:10px}
+.empty b{display:block;font-family:var(--f-display);font-size:1.15rem;color:var(--ink);margin-bottom:6px}
+mark{background:var(--mark);color:var(--mark-ink);border-radius:2px;padding:0 1px}
+.status-pill{font-family:var(--f-mono);font-size:.68rem;padding:2px 7px;border-radius:4px;background:var(--accent-soft);color:var(--ink)}
+
+/* Day view */
+.daybar{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.daybar.sticky,.main>.daybar{position:sticky;top:var(--toph,110px);z-index:6;background:var(--bg);padding-block:8px;margin-block:-4px}
+.earlier{border-top:1px solid var(--line)}
+.earlier>summary{cursor:pointer;list-style:none;padding:12px 0;font-size:.88rem;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.earlier>summary::-webkit-details-marker{display:none}
+.earlier>summary span{color:var(--accent)}
+.earlier[open]>summary span{visibility:hidden}
+.dcard>summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.dcard>summary::-webkit-details-marker{display:none}
+.dcard>summary h3{margin:0}
+.dcard>summary::after{content:"▾";color:var(--accent);font-size:1.1rem}
+.dcard[open]>summary::after{content:"▴"}
+.dcard[open]{display:flex;flex-direction:column;gap:8px;padding-bottom:10px}
+.daybtn{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;text-align:left;display:flex;flex-direction:column;gap:1px;min-width:108px}
+.daybtn b{font-family:var(--f-display);font-size:1rem;font-weight:600}
+.daybtn span{font-size:.72rem;color:var(--muted);font-family:var(--f-mono)}
+.daybtn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.daybtn.today b::after{content:" · today";font-family:var(--f-mono);font-size:.7rem;color:var(--now)}
+.groupbar{display:flex;flex-wrap:wrap;gap:6px}
+.groupbar .chipbtn{display:inline-flex;align-items:center;gap:6px}
+.groupbar .chipbtn i{width:8px;height:8px;border-radius:2px;background:var(--gc)}
+.timeline{display:flex;flex-direction:column;gap:0}
+.trow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding-block:14px;border-top:1px solid var(--line)}
+.trow .t{font-family:var(--f-mono);font-size:.9rem;font-weight:500;padding-top:4px;font-variant-numeric:tabular-nums}
+.trow .t small{display:block;font-size:.7rem;color:var(--faint);font-weight:400}
+.trow.now .t{color:var(--now)}
+.nowtag{display:inline-block;margin-top:6px;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;background:var(--now-soft);color:var(--now);padding:2px 6px;border-radius:4px}
+.trow .stack{display:flex;flex-direction:column;gap:10px;min-width:0}
+.block{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--gc);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.block h4{margin:0;font-family:var(--f-display);font-size:1.12rem;font-weight:600}
+.block .sub{font-size:.86rem;color:var(--muted)}
+.mini{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer;align-items:start}
+.mrow:hover h5{text-decoration:underline;text-decoration-color:var(--faint)}
+.mrow h5{margin:0;font-family:var(--f-display);font-size:.95rem;font-weight:600;line-height:1.35}
+.mrow .tags{grid-column:1}
+.mrow .star{grid-row:1/3;width:32px;height:32px}
+.blockfoot{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 12px;font-size:.85rem;font-weight:500}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.ecard{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--gc);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;cursor:pointer}
+.ecard:hover{border-color:var(--faint);border-left-color:var(--gc)}
+.ecard h4{margin:0;font-family:var(--f-display);font-size:1rem;font-weight:600;line-height:1.35}
+.ecard .star{grid-column:2;grid-row:1/4;width:34px;height:34px}
+.ecard .tags,.ecard .meta,.ecard .authors{grid-column:1}
+
+/* Schedule */
+.day{display:flex;flex-direction:column;gap:8px}
+.day h3{font-family:var(--f-display);font-size:1.15rem;margin:10px 0 0;font-weight:600}
+.slot{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:start}
+.slot .when{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);padding-top:15px}
+.slot .stack{display:flex;flex-direction:column;gap:8px;min-width:0}
+.clash{font-size:.75rem;color:var(--oral);font-family:var(--f-mono)}
+
+/* AI recommendation */
+.recintro{background:var(--accent-soft);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.recintro p{margin:0;font-size:.92rem;max-width:80ch}
+.recday{display:flex;flex-direction:column;gap:12px;padding-top:8px;border-top:1px solid var(--line)}
+.recday h3{margin:6px 0 0;font-family:var(--f-display);font-size:1.3rem;font-weight:600}
+.recday .dnote{margin:0;color:var(--muted);font-size:.92rem;max-width:80ch}
+.recgrp h4{margin:0 0 6px;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.reclist{display:flex;flex-direction:column;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.rrow{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:4px 14px;padding:12px 14px;border-top:1px solid var(--line);cursor:pointer;align-items:start}
+.rrow:first-child{border-top:0}
+.rrow:hover h5{text-decoration:underline;text-decoration-color:var(--faint)}
+.rrow .rt{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);padding-top:2px;font-variant-numeric:tabular-nums}
+.rrow h5{margin:0;font-family:var(--f-display);font-size:1rem;font-weight:600;line-height:1.35}
+.rrow .why{margin:4px 0 0;font-size:.86rem;color:var(--ink);max-width:75ch}
+.rrow .rm{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-family:var(--f-mono);font-size:.72rem;color:var(--muted);margin-bottom:3px}
+.rrow .star{grid-column:3;grid-row:1;width:34px;height:34px}
+.tier{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.tier.must,.tier.top{background:var(--accent);color:var(--accent-ink)}
+.tier.good{background:var(--accent-soft);color:var(--ink)}
+.tier.newpick{background:var(--now);color:var(--accent-ink)}
+.tier.alt{border:1px solid var(--line);color:var(--muted)}
+.recsess{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.recsess .sesshead{border-radius:8px}
+.sesshead{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;padding:10px 14px;background:var(--sunken);font-size:.88rem}
+.sesshead b{font-family:var(--f-display);font-size:1rem}
+.sesshead span{font-family:var(--f-mono);font-size:.74rem;color:var(--muted)}
+.whybox{background:var(--accent-soft);border-radius:10px;padding:12px 14px;font-size:.92rem}
+.whybox b{display:block;font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+@media (max-width:900px){.rrow{grid-template-columns:minmax(0,1fr) auto}.rrow .rt{grid-column:1/-1}.rrow .star{grid-column:2;grid-row:2}}
+
+.fa{direction:rtl;text-align:right;font-family:var(--f-fa);font-size:.93rem;line-height:1.9;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-top:8px;display:flex;flex-direction:column;gap:6px;max-width:80ch}
+.fa p{margin:0}
+.fa b{font-weight:600;color:var(--accent)}
+.fatoggle{border:0;background:none;padding:0;margin-top:6px;color:var(--accent);font-family:var(--f-fa);font-size:.85rem;cursor:pointer}
+.whybox .fa{background:var(--surface)}
+.idchip{font-family:var(--f-mono);font-size:.78rem;border:1px dashed var(--faint);background:var(--bg);border-radius:6px;padding:5px 9px;color:var(--ink)}
+.facta{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.facta p{margin:0;font-size:.85rem;color:var(--muted)}
+.fanote{font-size:.75rem;color:var(--faint);margin-top:4px}
+.ask{background:var(--sunken);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ask .hint{font-size:.8rem}
+.chatlog{display:flex;flex-direction:column;gap:8px}
+.msg{border-radius:10px;padding:9px 12px;font-size:.92rem;line-height:1.7;max-width:100%;overflow-wrap:anywhere}
+.msg.user{background:var(--accent);color:var(--accent-ink);align-self:flex-end;max-width:85%}
+.msg.assistant{background:var(--surface);border:1px solid var(--line)}
+.msg[dir="rtl"]{font-family:var(--f-fa)}
+.msg p{margin:0 0 6px}.msg p:last-child{margin:0}
+.msg ul{margin:4px 0;padding-inline-start:20px}
+.msg code{font-family:var(--f-mono);font-size:.85em;background:var(--sunken);padding:0 4px;border-radius:3px}
+.msg.err{border-color:var(--oral);color:var(--oral)}
+.askrow{display:flex;gap:8px;align-items:flex-end}
+.askrow textarea{flex:1;min-width:0;min-height:44px;max-height:160px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);resize:vertical;unicode-bidi:plaintext}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 10px;font-size:.8rem;unicode-bidi:plaintext}
+
+/* Companies & jobs */
+.jobs{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.job{display:flex;flex-direction:column;gap:3px;padding:9px 0;border-bottom:1px solid var(--line)}
+.job a{font-weight:600;text-decoration:none;color:var(--ink)}
+.job a:hover{text-decoration:underline}
+.job .meta{font-size:.72rem}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.formgrid label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--muted)}
+.formgrid input,.formgrid textarea,#emailText{padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);width:100%}
+#emailText{min-height:110px;resize:vertical}
+details.vcard summary{cursor:pointer;font-family:var(--f-display);font-size:1.1rem;font-weight:600}
+details.vcard[open] summary{margin-bottom:6px}
+.ukpill{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.04em;padding:2px 7px;border-radius:4px;background:var(--t-ot);color:var(--accent-ink);white-space:nowrap}
+.ukpill.soft{background:transparent;color:var(--t-ot);border:1px solid var(--t-ot)}
+.boothin{width:7em;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+
+/* Talk notes */
+.tnote{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.tnote>h3{margin:0;font-family:var(--f-display);font-size:1.35rem;font-weight:600}
+.pcard>summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:6px;position:relative;padding-right:34px}
+.pcard>summary::-webkit-details-marker{display:none}
+.pcard>summary::after{content:"▾";position:absolute;right:4px;top:2px;font-size:1.2rem;color:var(--accent);transition:transform .15s}
+.pcard[open]>summary::after{transform:rotate(180deg)}
+.pcard>summary h3{margin:0;font-family:var(--f-display);font-size:1.25rem;font-weight:600}
+.pcard:not([open]){gap:0;padding-block:14px}
+.tldr{background:var(--accent-soft);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.tsec{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.tsec h4{margin:0;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.tsec .msg{border:0;padding:0;background:none;max-width:78ch;font-size:.95rem}
+.timgs{display:flex;gap:8px;flex-wrap:wrap}
+.timgs a{display:block;flex:1 1 280px;max-width:520px}
+.timgs img{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+
+/* Venue map */
+.venue{display:flex;flex-direction:column;gap:18px}
+.vcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.vcard h3{margin:0;font-family:var(--f-display);font-size:1.15rem;font-weight:600}
+.vcard p{margin:0;font-size:.9rem;color:var(--muted);max-width:75ch}
+.vgrid-wrap{overflow-x:auto}
+.vgrid{display:grid;grid-template-columns:56px repeat(3,minmax(170px,1fr));gap:6px;min-width:600px}
+.vgrid .hd{font-family:var(--f-display);font-weight:600;font-size:.95rem;padding:6px 8px;border-bottom:2px solid var(--bc)}
+.vgrid .hd small{display:block;font-family:var(--f-mono);font-size:.68rem;color:var(--muted);font-weight:400}
+.vgrid .lv{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);display:flex;align-items:center;justify-content:center;background:var(--sunken);border-radius:6px}
+.vcell{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px;display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start;min-height:44px}
+.vcell.none{background:transparent;border-style:dashed}
+.vcell .misc{font-size:.72rem;color:var(--faint);padding:3px 4px}
+.room{border:1px solid var(--line);background:var(--surface);border-radius:5px;padding:3px 7px;font-size:.78rem;text-align:left;display:inline-flex;gap:5px;align-items:center}
+.room b{font-weight:600}
+.room i{font-style:normal;font-family:var(--f-mono);font-size:.68rem;color:var(--muted)}
+.room.used{border-color:var(--accent)}
+.room.sel{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.room.sel i{color:var(--accent-ink)}
+.site{width:100%;max-width:720px;height:auto}
+.site text{font-family:var(--f-body);fill:var(--ink)}
+.site .lbl{font-size:13px;font-weight:600}
+.site .sm{font-size:10.5px;fill:var(--muted)}
+.vfacts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font-size:.9rem;margin:0}
+.vfacts dt{font-family:var(--f-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:3px}
+.vfacts dd{margin:0}
+.lvl{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+
+/* Drawer */
+.scrim{position:fixed;inset:0;background:rgba(10,20,18,.35);z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(760px,100%);background:var(--surface);z-index:41;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px)}
+.dhead{display:flex;align-items:center;gap:8px;padding:12px 20px;border-bottom:1px solid var(--line)}
+.dhead .sp{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 11px;font-size:.85rem;display:inline-flex;align-items:center;gap:6px}
+.iconbtn[aria-pressed="true"]{color:var(--star);border-color:var(--star)}
+.dbody{overflow:auto;padding:22px 24px 40px;display:flex;flex-direction:column;gap:20px}
+.dbody h2{font-family:var(--f-display);font-size:1.55rem;line-height:1.25;margin:0;font-weight:700;text-wrap:balance}
+.ww{background:var(--sunken);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0;font-size:.92rem}
+.ww dt{font-family:var(--f-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:3px}
+.ww dd{margin:0}
+.ww dd b{font-weight:600}
+.ww .note{grid-column:1/-1;font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.sec h3{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;font-weight:600}
+.abstract{font-size:.97rem;line-height:1.7;max-width:68ch;margin:0}
+.alist{display:flex;flex-direction:column;gap:3px;font-size:.9rem;margin:0;padding:0;list-style:none}
+.alist button{border:0;background:none;padding:0;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;text-align:left}
+.alist span{color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:.85rem;text-decoration:none;color:var(--ink)}
+.links a:hover{border-color:var(--accent)}
+.note textarea{width:100%;min-height:90px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);resize:vertical}
+.statusrow{display:flex;gap:6px;flex-wrap:wrap}
+.rel{display:flex;flex-direction:column;gap:6px}
+.rel button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 12px;display:flex;flex-direction:column;gap:2px}
+.rel button b{font-family:var(--f-display);font-weight:600;font-size:.93rem}
+.rel button span{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.linkish{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline;text-align:left}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:8px;font-size:.88rem;z-index:60}
+.loading{padding:60px 20px;text-align:center;color:var(--muted)}
+.loading b{display:block;font-family:var(--f-display);font-size:1.3rem;color:var(--ink);margin-bottom:6px}
+
+@media (max-width:900px){
+  .wrap{grid-template-columns:minmax(0,1fr)}
+  .rail{position:static;max-height:none;display:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .rail.show{display:flex}
+  .iconbtn.filters-toggle{display:inline-flex}
+  .slot{grid-template-columns:minmax(0,1fr)}
+  .slot .when{padding-top:0}
+  .trow{grid-template-columns:minmax(0,1fr);gap:8px}
+  .trow .t{padding-top:0}
+  .dbody{padding:18px 16px 40px}
+  .dhead{padding:10px 16px}
+}
+@media (prefers-reduced-motion:no-preference){.drawer{animation:slide .18s ease-out}@keyframes slide{from{transform:translateX(24px);opacity:.6}}}
+</style>
+
+<header class="top">
+  <div class="top-row gutter">
+    <div class="brand"><b>Paper Atlas</b><span>NeurIPS 2026 · Sydney · Dec 6–12</span></div>
+    <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search titles, abstracts, authors, institutions, rooms…" autocomplete="off"></label>
+    <button class="iconbtn filters-toggle" id="ftoggle" aria-expanded="false">Filters</button>
+    <span class="sync" id="sync">Saved in this browser</span>
+  </div>
+  <nav class="tabs gutter" role="tablist" id="tabs">
+    <button role="tab" data-tab="day" aria-selected="true">Day by day</button>
+    <button role="tab" data-tab="schedule" aria-selected="false">My schedule</button>
+    <button role="tab" data-tab="prep" aria-selected="false">Prep<span class="n" id="n-prep"></span></button>
+    <button role="tab" data-tab="notes" aria-selected="false">Takeaways<span class="n" id="n-notes"></span></button>
+    <button role="tab" data-tab="venue" aria-selected="false">Venue map</button>
+    <button class="morebtn" id="moreTabs" aria-expanded="false">More ▾</button>
+    <button role="tab" class="sec2" data-tab="all" aria-selected="false">All papers<span class="n" id="n-all"></span></button>
+    <button role="tab" class="sec2" data-tab="events" aria-selected="false">Talks, tutorials &amp; workshops<span class="n" id="n-events"></span></button>
+    <button role="tab" class="sec2" data-tab="saved" aria-selected="false">Saved<span class="n" id="n-saved"></span></button>
+  </nav>
+</header>
+
+<div class="wrap gutter">
+  <aside class="rail" id="rail">
+    <section>
+      <h3>Topics</h3>
+      <div class="topics" id="topics"></div>
+      <p class="hint" style="margin-top:6px">Toggle a topic to change the ranking. Click a count to list only that topic.</p>
+    </section>
+    <section class="kw">
+      <h3>Keywords</h3>
+      <input id="kw" type="text" placeholder="e.g. spatial transcriptomics, Schrödinger bridge">
+      <p class="hint">Comma-separated. Matches count toward ranking and get highlighted.</p>
+    </section>
+    <section>
+      <h3>Presentation</h3>
+      <div class="checks" id="types">
+        <button class="chipbtn" data-d="O" aria-pressed="false">Oral</button>
+        <button class="chipbtn" data-d="S" aria-pressed="false">Spotlight</button>
+        <button class="chipbtn" data-d="P" aria-pressed="false">Poster</button>
+      </div>
+    </section>
+    <section>
+      <h3>Day</h3>
+      <div class="checks" id="days"></div>
+    </section>
+    <section>
+      <h3>Poster session</h3>
+      <select id="session"><option value="">Any session</option></select>
+    </section>
+    <section>
+      <h3>Your list</h3>
+      <div class="checks"><button class="chipbtn" id="hideVisited" aria-pressed="false">Hide visited</button></div>
+    </section>
+    <p class="railfoot" id="railfoot"></p>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="loading"><b>Loading the NeurIPS 2026 Sydney programme…</b>3,874 papers with abstracts, plus tutorials, talks and workshops.</div>
+  </main>
+</div>
+
+<div id="drawerRoot"></div>
+<div id="toastRoot"></div>
+
+<script>
+(() => {
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TZ = "Australia/Sydney";
+const VENUE = "ICC Sydney";
+const DEC = {O:"Oral", S:"Spotlight", P:"Poster"};
+
+/* What each kind of event is, for grouping and color */
+const GROUPS = [
+  {id:"poster", label:"Poster sessions", c:"--g-poster"},
+  {id:"oral", label:"Oral sessions", c:"--g-oral"},
+  {id:"tut", label:"Tutorials", c:"--g-tut"},
+  {id:"talk", label:"Invited talks & plenary", c:"--g-talk"},
+  {id:"ws", label:"Workshops & competitions", c:"--g-ws"},
+  {id:"expo", label:"Expo", c:"--g-expo"},
+  {id:"comm", label:"Affinity & community", c:"--g-comm"},
+  {id:"social", label:"Social", c:"--g-social"},
+  {id:"reg", label:"Registration", c:"--g-expo"},
+];
+const G = Object.fromEntries(GROUPS.map(g=>[g.id,g]));
+function groupOf(type, title){
+  if (type === "Oral Session" || (type === "Session" && /^(Sydney )?Oral/.test(title || ""))) return "oral";
+  if (/Registration/.test(type)) return "reg";
+  if (/Tutorial/.test(type)) return "tut";
+  if (/Invited Talk|Test Of Time|Award|Town Hall|Remarks/.test(type)) return "talk";
+  if (/^Expo/.test(type)) return "expo";
+  if (/^Workshop|Competition/.test(type)) return "ws";
+  if (/Reception|Social/.test(type)) return "social";
+  return "comm";
+}
+/* ICC Sydney layout, from ICC Sydney's venue levels map. Room codes: C = Convention Centre, E = Exhibition Centre, T = TikTok Entertainment Centre; the digit is the level. */
+const BUILDINGS = [
+  {id:"conv", name:"Convention Centre", note:"North end, by Cockle Bay", c:"--g-tut"},
+  {id:"exh", name:"Exhibition Centre", note:"Middle, along Tumbalong Park", c:"--g-poster"},
+  {id:"tik", name:"TikTok Entertainment Centre", note:"South end, Tumbalong Blvd", c:"--g-talk"},
+];
+const LEVELS = ["6","5","4","3","2","1","G"];
+const FIXED = {
+  conv:{"5":["Grand Ballroom"],"4":["Meeting rooms C4.1–C4.11","Darling Harbour Theatre (upper)"],"3":["Cockle Bay Rooms","Meeting rooms C3.1–C3.6","Darling Harbour Theatre (mid)"],"2":["Parkside Ballroom","Pyrmont Theatre","Meeting rooms C2.1–C2.6","The Gallery","Darling Harbour Theatre (entry)"],"1":["Business Suite 1"],"G":["Main entrance (Iron Wharf Place)","Customer service desk","Speaker preparation centre"]},
+  exh:{"5":["Meeting rooms E5.1–E5.10"],"4":["Halls 5, 6, 7","Event Deck"],"3":["Meeting rooms E3.1–E3.10"],"2":["Pedestrian concourse","Customer service desk","Exhibition terrace"],"1":["Halls 1, 2, 3, 4"]},
+  tik:{"6":["Doors 11–16"],"4":["Function Room 2 (T4.1)","Doors 5–10"],"3":["Function Room 1 (T3.1)"],"2":["Doors 1–4","Concourse access"],"G":["Main entrance (Tumbalong Blvd)"]},
+};
+function canonRoom(r){
+  if (!r) return null;
+  let x = r.trim().replace(/^MR\s+/,"").replace(/^Room\s+/,"").replace(/\bGrand BR\b/,"Grand Ballroom").replace(/\s*-\s*/g,"-").replace(/(\d)-C(\d)/,"$1 & C$2").replace(/B(\d)[-\/]B(\d)/,"B$1 & B$2").replace(/(\d) & (\d)$/,"$1 & $2");
+  if (/^TikTok/i.test(x)) x = "TikTok Entertainment Centre";
+  return x;
+}
+function roomInfo(r){
+  const x = canonRoom(r); if (!x) return null;
+  let m;
+  if ((m = x.match(/^C(\d)\./))) return {b:"conv", lv:m[1], tip:`Convention Centre meeting rooms, level ${m[1]}`};
+  if ((m = x.match(/^E(\d)\./))) return {b:"exh", lv:m[1], tip:`Exhibition Centre meeting rooms, level ${m[1]}`};
+  if (/^Hall 1-4$|^Hall [1-4]$/.test(x)) return {b:"exh", lv:"1", tip:"Lower exhibition halls, Exhibition Centre level 1"};
+  if (/^Hall [5-7]$/.test(x)) return {b:"exh", lv:"4", tip:"Upper exhibition halls, Exhibition Centre level 4"};
+  if (/^Parkside/.test(x)) return {b:"conv", lv:"2", tip:"Parkside Ballroom, Convention Centre level 2"};
+  if (/^Pyrmont Theatre/.test(x)) return {b:"conv", lv:"2", tip:"Convention Centre level 2"};
+  if (/^Darling Harbour Theatre/.test(x)) return {b:"conv", lv:"2", tip:"Convention Centre; enter on level 2 (seating continues on levels 3–4)"};
+  if (/^Cockle Bay/.test(x)) return {b:"conv", lv:"3", tip:"Cockle Bay Rooms, Convention Centre level 3"};
+  if (/^Grand Ballroom/.test(x)) return {b:"conv", lv:"5", tip:"Grand Ballroom, top floor of the Convention Centre (level 5)"};
+  if (/^TikTok/.test(x)) return {b:"tik", lv:"2", tip:"The large theatre at the south end; enter from Tumbalong Blvd or the level 2 concourse"};
+  return null;
+}
+const B = Object.fromEntries(BUILDINGS.map(b=>[b.id,b]));
+function whereLine(r){ const i = roomInfo(r); return i ? `${B[i.b].name} · Level ${i.lv}` : ""; }
+
+const typeLabel = t => t.replace(/^Sydney /,"");
+
+/* ---------- Interests ---------- */
+const TOPICS = [
+  {id:"st", label:"Spatial transcriptomics & spatial omics", c:"--t-dyn", w:2.2, res:[/\b(spatial(ly)?[- ](resolved|transcriptom\w*|omics|gene expression|proteom\w*|profil\w*)|visium|merfish|xenium|slide-seq\w*|stereo-seq|CosMx|tissue sections?|tissue graphs?|histology[- ]to[- ]\w+|H&amp;E|H&E)\b/gi]},
+  {id:"sc", label:"Single-cell & cell-state dynamics", c:"--t-bio", w:1.3, res:[/\b(single[- ]cell|scRNA[\w-]*|transcriptom\w*|gene expression|multi-omics|omics|cell(ular)? (states?|dynamics|trajector\w*|fates?|differentiation|populations?)|trajectory inference|RNA velocity|lineage[- ]tracing|cell lineages?|virtual cells?)\b/gi]},
+  {id:"pert", label:"Counterfactuals & control vs drug", c:"--t-diff", w:1.4, res:[/\b(counterfactual\w*|perturbation (response|prediction|effects?)|(genetic|chemical|drug|CRISPR|cellular|single[- ]cell) perturbations?|perturb-seq|treatment (response|effects?)|drug (response|effects?)|control (group|cells|conditions?)|treated)\b/gi]},
+  {id:"dyn", label:"Dynamic models: flow matching, OT, bridges, neural ODE/SDE", c:"--t-ot", w:1.6, res:[/\b(flow[- ]matching|OT-CFM|optimal transport|wasserstein|sinkhorn|schr(ö|o|oe)dinger bridges?|bridge matching|stochastic interpolants?|normali[sz]ing flows?|neural (ODE|SDE|CDE)s?|velocity fields?|dynamic(al)? optimal transport|unbalanced (optimal )?transport|gradient flows?|continuous[- ]time|trajectory inference|diffusion models?|score[- ]based)\b/gi, /\b(CNFs?|OT|UOT|ODEs?|SDEs?)\b/g]},
+  {id:"mm", label:"Multimodal source → target", c:"--t-flow", w:1.1, res:[/\b(cross[- ]modal\w*|multi[- ]?modal\w*|modalit(y|ies)|multi[- ]omics|missing modality|modality translation|gromov\w*|unpaired|manifold alignment)\b/gi]},
+  {id:"xai", label:"Interpretable dynamics & OT", c:"--t-xai", w:1.3, res:[/\b(interpretab\w*|explainab\w*|explanations?|identifiab\w*|disentangl\w*|mechanistic\w*|concept[- ]bottleneck\w*|sparse (latents?|autoencoders?|koopman\w*))\b/gi]},
+  {id:"time", label:"Multiple timepoints & time series", c:"--t-ode", w:1.0, res:[/\b(time[- ]?points?|time[- ]course|time[- ]series|longitudinal|snapshots?|temporal\w*|spatiotemporal|bi-?temporal|irregular\w*|partially observed|multi-?marginal)\b/gi]},
+  {id:"bio", label:"Biomedicine (general)", c:"--t-mine", w:0.4, res:[/\b(single[- ]cell|scRNA[\w-]*|transcriptom\w*|genom\w*|gene expression|genes?|protein\w*|peptide\w*|antibod\w*|enzyme\w*|molecul\w*|drugs?|cells?|cellular|tissues?|patholog\w*|histolog\w*|histopatholog\w*|clinic\w*|patients?|medical|medicine|biomedic\w*|healthcare|diseases?|cancers?|tumou?rs?|EHRs?|radiolog\w*|MRI|fMRI|EEG|ECG|neuroscien\w*|brain|omics|multi-omics|proteom\w*|metabol\w*|CRISPR|DNA|RNA|microscop\w*|virus\w*|immun\w*|biolog\w*|biotech\w*|phylogen\w*|bioinformat\w*|chromatin|epigen\w*|organoids?|pharmac\w*|ligands?|docking|mutations?|biomarkers?)\b/gi]},
+];
+const MINE = {id:"mine", label:"Your keywords", c:"--t-mine", w:1.8, res:[]};
+const CAT_PRI = {T1:12, T2:10, T4:8, T5:7, T6:7, T3:4};
+
+/* ---------- Prefs (per-browser convenience) ---------- */
+const LS = {
+  get(k, d){ try { const v = localStorage.getItem("atlas:"+k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v){ try { localStorage.setItem("atlas:"+k, JSON.stringify(v)); } catch {} }
+};
+const state = {
+  tab: LS.get("tab2","day"), q:"", topicsOn: (() => { const sv = LS.get("topicsOn3", {}); return Object.fromEntries(TOPICS.map(t=>[t.id, sv[t.id] ?? true])); })(), catFilter:"",
+  onlyTopic: null, kw: LS.get("kw",""), types: new Set(), days: new Set(), session:"", hideVisited:false, sort:"score", limit:50, open:null,
+  evGroup:"", compGroup:"", compJobsOnly:false, compUK: LS.get("compUK", false), faOpen: new Set(), faAll: LS.get("faAll", false), day: LS.get("day",""), dayGroups: new Set(), dayMatchOnly:false, expanded: new Set()
+};
+let RECS = null, REC = new Map();
+let DATA = null, P = [], E = [], byId = new Map(), evById = new Map(), DAYS = [], SESSIONS = new Map();
+
+/* ---------- Saved items: account store with browser fallback ---------- */
+const items = new Map(Object.entries(LS.get("items", {})));
+let dbCol = null, writeTimers = {};
+function persistLocal(){ LS.set("items", Object.fromEntries(items)); }
+function getItem(k){ return items.get(k) || null; }
+function setItem(k, patch, {debounce=false}={}){
+  const cur = items.get(k) || {};
+  const next = {...cur, ...patch, updated: Date.now()};
+  const keep = next.saved || (next.note && next.note.trim()) || next.status || next.booth || next.kind === "u";
+  if (keep) items.set(k, next); else items.delete(k);
+  persistLocal(); updateCounts();
+  if (!dbCol) return;
+  clearTimeout(writeTimers[k]);
+  const write = () => {
+    const ref = dbCol.doc(k);
+    (keep ? ref.set(items.get(k)) : ref.delete()).catch(e => {
+      if (e && e.code === "invalid_argument") { dbCol = null; setSync("Saved in this browser"); }
+      else toast("Could not sync that change. It is kept in this browser.");
+    });
+  };
+  if (debounce) writeTimers[k] = setTimeout(write, 700); else write();
+}
+function setSync(t){ $("#sync").textContent = t; }
+async function connectStore(){
+  if (!(window.claude && window.claude.use)) return;
+  try {
+    const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+    if (!db || !user) return;
+    const uid = await user.id();
+    if (!uid) return;
+    dbCol = db.collection("data/users/" + uid);
+    faCol = db.doc("data/users/" + uid + "/cache").collection("fa");
+    faCol.get().then(snap => { for (const d of snap.docs) if (d.exists && d.data().t) faCache.set(d.id, d.data().t); persistFa(); refreshFaBox(); }).catch(()=>{});
+    setSync("Synced to your account");
+    let first = true;
+    dbCol.onSnapshot(snap => {
+      const remote = new Map(snap.docs.filter(d=>d.exists).map(d => [d.id, d.data()]));
+      if (first) {
+        first = false;
+        for (const [k,v] of items) if (!remote.has(k)) { remote.set(k, v); dbCol.doc(k).set(v).catch(()=>{}); }
+      }
+      items.clear(); for (const [k,v] of remote) items.set(k, v);
+      persistLocal(); updateCounts();
+      if (["saved","schedule"].includes(state.tab)) render(); else refreshStars();
+    }, err => { if (err && (err.code === "revoked" || err.code === "not_granted")) { dbCol = null; setSync("Saved in this browser"); } });
+  } catch { /* stay on browser storage */ }
+}
+
+/* ---------- Data & time ---------- */
+async function loadData(){
+  const res = await fetch("data.json");
+  if (!res.ok) throw new Error("data " + res.status);
+  const [data, recs, comp] = await Promise.all([res.json(), fetch("recs.json").then(r => r.ok ? r.json() : null).catch(() => null), fetch("companies.json").then(r => r.ok ? r.json() : null).catch(() => null)]);
+  data.recs = recs; data.companies = comp;
+  data.orals = await fetch("orals.json").then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  data.prep = await fetch("prep.json").then(r => r.ok ? r.json() : {preps:[]}).catch(() => ({preps:[]}));
+  data.notes = await fetch("notes.json").then(r => r.ok ? r.json() : {notes:[]}).catch(() => ({notes:[]}));
+  return data;
+}
+const dkFmt = new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"});
+const tFmt = new Intl.DateTimeFormat("en-GB",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false});
+function dayKey(iso){ return iso ? dkFmt.format(new Date(iso)) : ""; }
+function fmtDay(key, long){ const [y,m,d] = key.split("-").map(Number); return new Date(Date.UTC(y,m-1,d,12)).toLocaleDateString("en-GB",{weekday:long?"long":"short",day:"numeric",month:long?"long":"short",timeZone:"UTC"}); }
+function fmtTime(iso){ return iso ? tFmt.format(new Date(iso)) : ""; }
+function startOf(x){ return x.st || x.start; } function endOf(x){ return x.en || x.end; }
+function fmtWhen(x){
+  const st = startOf(x), en = endOf(x);
+  if (!st) return "Time to be announced";
+  return `${fmtDay(dayKey(st))} · ${fmtTime(st)}–${fmtTime(en)}`;
+}
+function isNow(x){ const st = startOf(x), en = endOf(x); if (!st) return false; const n = Date.now(); return n >= +new Date(st) && n < +new Date(en); }
+const sessShort = s => (s||"").replace(/^Sydney /,"");
+
+function countHits(t, title, ab){
+  let ti = 0, a = 0;
+  for (const re of t.res) { re.lastIndex = 0; ti += (title.match(re)||[]).length; re.lastIndex = 0; a += ((ab||"").match(re)||[]).length; }
+  return ti*3 + a;
+}
+function prepare(){
+  P = DATA.papers;
+  P.forEach((p, idx) => {
+    p.idx = idx; p.key = "p" + p.i;
+    p.hay = ("p" + p.i + " " + p.i + " " + p.t + " \n " + p.ab + " \n " + p.a.map(a=>a[0]+" "+a[1]).join(" ") + " " + p.s + " " + p.r).toLowerCase();
+    p.day = dayKey(p.st);
+    p.hits = {};
+    for (const t of TOPICS) p.hits[t.id] = countHits(t, p.t, p.ab);
+    byId.set(p.i, p);
+    if (p.s) {
+      if (!SESSIONS.has(p.s)) SESSIONS.set(p.s, {s:p.s, st:p.st, en:p.en, room:p.r, day:p.day, papers:[]});
+      SESSIONS.get(p.s).papers.push(p);
+    }
+  });
+  E = DATA.events.filter(e => e.type !== "Break");
+  E.forEach(e => {
+    e.key = "e" + e.id; e.ab = e.abstract || ""; e.g = groupOf(e.type, e.title); e.day = dayKey(e.start);
+    e.hay = ("e"+e.id+" "+e.title+" "+e.people.join(" ")+" "+e.type+" "+(e.room||"")+" "+e.ab).toLowerCase();
+    e.hits = {}; for (const t of TOPICS) e.hits[t.id] = countHits(t, e.title, e.ab);
+    evById.set(e.id, e);
+  });
+  DAYS = [...new Set([...P.map(p=>p.day), ...E.map(e=>e.day)].filter(Boolean))].sort();
+  const today = dayKey(new Date().toISOString());
+  if (!DAYS.includes(state.day)) state.day = DAYS.includes(today) ? today : DAYS[0];
+}
+function rebuildMine(){
+  const words = state.kw.split(",").map(s=>s.trim()).filter(Boolean);
+  MINE.res = words.length ? [new RegExp("(" + words.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/\s+/g,"[\\s-]+")).join("|") + ")", "gi")] : [];
+  for (const x of [...P, ...E]) x.hits.mine = MINE.res.length ? countHits(MINE, x.t || x.title, x.ab) : 0;
+}
+function activeTopics(){ return TOPICS.filter(t => state.topicsOn[t.id]).concat(MINE.res.length ? [MINE] : []); }
+function scoreOf(p){
+  let s = 0;
+  for (const t of activeTopics()) { const h = p.hits[t.id]; if (h) s += t.w * Math.sqrt(Math.min(h, 12)); }
+  const has = id => state.topicsOn[id] && p.hits[id] > 0;
+  if (has("dyn") && (has("st") || has("sc") || has("pert"))) s *= 2;
+  if (has("dyn") && (has("mm") || has("xai") || has("time"))) s *= 1.4;
+  if (has("st") && (has("time") || has("dyn"))) s *= 1.5;
+  if (MINE.res.length && p.hits.mine) s += 2;
+  return s;
+}
+function computeScores(){
+  let max = 0;
+  for (const p of P) { p.base = scoreOf(p); if (p.base > max) max = p.base; }
+  for (const p of P) {
+    p.pct = max ? Math.round(100 * p.base / max) : 0;
+    const c = p.cur;
+    p.score = p.base + (c ? 1000 * (CAT_PRI[c.cat] || 1) + (c.tier === "must" ? 500 : 0) : 0);
+  }
+  for (const e of E) e.score = scoreOf(e);
+}
+const FORYOU_MIN = 4.2;
+function isForYou(p){ return !!p.cur || p.base >= FORYOU_MIN || (MINE.res.length && p.hits.mine > 0); }
+const evMatches = e => e.score >= 2.5 || (MINE.res.length && e.hits.mine > 0);
+
+/* ---------- Filtering ---------- */
+function terms(){ return state.q.toLowerCase().split(/\s+/).filter(Boolean); }
+function matchQ(hay){ return terms().every(t => hay.includes(t)); }
+function filterPapers(base){
+  const ts = terms();
+  return base.filter(p => {
+    if (state.types.size && !state.types.has(p.d)) return false;
+    if (state.days.size && !state.days.has(p.day)) return false;
+    if (state.session && p.s !== state.session) return false;
+    if (state.onlyTopic && !(p.hits[state.onlyTopic] > 0)) return false;
+    if (state.hideVisited && getItem(p.key)?.status === "visited") return false;
+    if (ts.length && !ts.every(t => p.hay.includes(t))) return false;
+    return true;
+  });
+}
+function sortPapers(arr){
+  const s = state.sort;
+  if (s === "score") arr.sort((a,b)=>b.score-a.score || (a.d<b.d?-1:1));
+  else if (s === "time") arr.sort((a,b)=>(+new Date(a.st||0))-(+new Date(b.st||0)) || b.score-a.score);
+  else if (s === "title") arr.sort((a,b)=>a.t.localeCompare(b.t));
+  return arr;
+}
+
+/* ---------- Highlighting ---------- */
+function hlRegex(){
+  const parts = [];
+  for (const t of activeTopics()) for (const re of t.res) parts.push(re.source);
+  for (const q of terms()) if (q.length > 2) parts.push(q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
+  return parts.length ? new RegExp(parts.map(p=>"(?:"+p+")").join("|"), "gi") : null;
+}
+function hl(text, re){
+  if (!re || !text) return esc(text);
+  let out = "", last = 0; re.lastIndex = 0; let m;
+  while ((m = re.exec(text))) { if (!m[0]) { re.lastIndex++; continue; } out += esc(text.slice(last, m.index)) + "<mark>" + esc(m[0]) + "</mark>"; last = m.index + m[0].length; }
+  return out + esc(text.slice(last));
+}
+
+/* ---------- Cards ---------- */
+const STAR = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>`;
+const STAR_O = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>`;
+function starBtn(k, label){ const s = !!getItem(k)?.saved; return `<button class="star" data-star="${k}" aria-pressed="${s}" aria-label="${s?"Remove from saved":"Save "+label}">${s?STAR:STAR_O}</button>`; }
+function topicTags(p){
+  return activeTopics().filter(t => p.hits[t.id] > 0).sort((a,b)=>p.hits[b.id]*b.w - p.hits[a.id]*a.w)
+    .map(t => `<span class="tag" style="--c:var(${t.c})">${esc(t.label)}</span>`).join("");
+}
+function authorsShort(p){ const n = p.a.length; const names = p.a.slice(0,6).map(a=>a[0]).join(", "); return n > 6 ? `${names} +${n-6}` : names; }
+function paperCard(p, re){
+  const it = getItem(p.key);
+  const snip = p.ab ? hl(p.ab.slice(0, 420), re) : "<em>Abstract not available. Open the paper on OpenReview.</em>";
+  return `<article class="card${state.open===p.key?" open":""}" data-key="${p.key}" tabindex="0">
+    <div class="meta">${catBadge(p)}<span class="badge ${p.d}">${DEC[p.d]}</span><span class="where">${esc(fmtWhen(p))}</span><span>${esc(p.r||"")}${p.pos&&p.pos!=="None"?` · board #${esc(String(p.pos).replace(/^#/,""))}`:""}</span><span>${esc(sessShort(p.s))}</span>${p.os?`<span>Oral: ${esc(sessShort(p.os.s))}</span>`:""}${it?.status?`<span class="status-pill">${it.status==="visited"?"Visited":"To visit"}</span>`:""}${it?.note?`<span class="status-pill">Note</span>`:""}</div>
+    <h4>${hl(p.t, re)}</h4>
+    <div class="authors">${esc(authorsShort(p))}</div>
+    ${starBtn(p.key,"paper")}
+    ${p.cur ? `<p class="why" style="grid-column:1/-1;margin:2px 0 0;font-size:.88rem"><b>Why:</b> ${esc(p.cur.why)}</p>` : `<p class="snip">${snip}</p>`}
+    <div class="tags">${p.score>0?`<span class="score" title="Relevance to your interests"><i><b style="width:${p.pct}%"></b></i>${p.pct}</span>`:""}${topicTags(p)}</div>
+  </article>`;
+}
+function eventCard(e, {showDay=true}={}){
+  const g = G[e.g];
+  return `<article class="ecard" style="--gc:var(${g.c})" data-ekey="${e.key}" tabindex="0">
+    <div class="meta"><span class="badge g">${esc(typeLabel(e.type))}</span>${prepChip(e)}<span class="where">${esc(showDay ? fmtWhen(e) : fmtTime(e.start)+"–"+fmtTime(e.end))}</span><span class="where">${esc(e.room || "Room not listed")}</span>${e.room&&roomInfo(e.room)?`<span class="lvl">${esc(whereLine(e.room))}</span>`:""}${isNow(e)?`<span class="nowtag">On now</span>`:""}</div>
+    <h4>${hl(e.title, hlRegex())}</h4>
+    ${e.people.length?`<div class="authors">${esc(e.people.slice(0,6).join(", "))}${e.people.length>6?` +${e.people.length-6}`:""}</div>`:""}
+    ${starBtn(e.key,"event")}
+    ${e.score>0?`<div class="tags">${topicTags(e)}</div>`:""}
+  </article>`;
+}
+function miniPaper(p, re){
+  return `<div class="mrow" data-key="${p.key}" tabindex="0"><h5>${hl(p.t, re)}</h5>${starBtn(p.key,"paper")}
+    <div class="tags"><span class="badge ${p.d}">${DEC[p.d]}</span>${p.pos&&p.pos!=="None"?`<span class="mono" style="font-size:.74rem">board #${esc(String(p.pos).replace(/^#/,""))}</span>`:""}${p.score>0?`<span class="score"><i><b style="width:${p.pct}%"></b></i>${p.pct}</span>`:""}${topicTags(p)}</div></div>`;
+}
+function activeFilterChips(){
+  const out = [];
+  if (state.onlyTopic) { const t = [...TOPICS, MINE].find(t=>t.id===state.onlyTopic); out.push(`<button class="af" data-clear="topic">Only: ${esc(t.label)} ✕</button>`); }
+  for (const d of state.types) out.push(`<button class="af" data-clear="type" data-v="${d}">${DEC[d]} ✕</button>`);
+  for (const d of state.days) out.push(`<button class="af" data-clear="day" data-v="${d}">${fmtDay(d)} ✕</button>`);
+  if (state.session) out.push(`<button class="af" data-clear="session">${esc(sessShort(state.session))} ✕</button>`);
+  if (state.q) out.push(`<button class="af" data-clear="q">“${esc(state.q)}” ✕</button>`);
+  return out.length ? `<div class="active-filters">${out.join("")}</div>` : "";
+}
+function sortControl(){
+  return `<label class="sort">Sort <select id="sort">
+    <option value="score"${state.sort==="score"?" selected":""}>Relevance to me</option>
+    <option value="time"${state.sort==="time"?" selected":""}>Time</option>
+    <option value="title"${state.sort==="title"?" selected":""}>Title</option></select></label>`;
+}
+function listBlock(arr, re){
+  if (!arr.length) return `<div class="empty"><b>No papers match</b>Try clearing a filter or searching a broader term.</div>`;
+  const shown = arr.slice(0, state.limit);
+  return `<div class="list">${shown.map(p=>paperCard(p, re)).join("")}</div>${arr.length>shown.length?`<button class="more" id="more">Show ${Math.min(50, arr.length-shown.length)} more of ${arr.length - shown.length}</button>`:""}`;
+}
+
+/* ---------- Day by day ---------- */
+function dayLabel(d){
+  const gs = new Set(E.filter(e=>e.day===d).map(e=>e.g));
+  if ([...SESSIONS.values()].some(s=>s.day===d)) return "Posters, orals, talks";
+  if (gs.has("ws")) return "Workshops";
+  if (gs.has("tut")) return "Tutorials";
+  if (gs.has("expo")) return "Expo";
+  return [...gs].map(g=>G[g].label).join(", ");
+}
+function renderDay(){
+  const d = state.day, re = hlRegex(), today = dayKey(new Date().toISOString());
+  const groups = state.dayGroups;
+  const want = g => !groups.size || groups.has(g);
+  const blocks = [];
+  if (want("poster")) for (const s of SESSIONS.values()) if (s.day === d) {
+    const ps = s.papers.filter(p => matchQ(p.hay));
+    if (state.q && !ps.length) continue;
+    blocks.push({st:s.st, en:s.en, kind:"poster", s, ps});
+  }
+  // oral sessions run in parallel; show them together
+  const oralBySlot = new Map();
+  for (const o of E) if (o.day === d && o.g === "oral" && want("oral")) { if (!oralBySlot.has(o.start)) oralBySlot.set(o.start, []); oralBySlot.get(o.start).push(o); }
+  for (const [st, list] of oralBySlot) blocks.push({st, en:list[0].end, kind:"orals", list: list.sort((a,b)=>a.title.localeCompare(b.title))});
+  for (const e of E) {
+    if (e.day !== d || e.g === "oral" || !want(e.g)) continue;
+    if (!matchQ(e.hay)) continue;
+    if (state.dayMatchOnly && !evMatches(e)) continue;
+    blocks.push({st:e.start, en:e.end, kind:"event", e});
+  }
+  const slots = new Map();
+  for (const b of blocks) { const k = b.st ? +new Date(b.st) : Infinity; if (!slots.has(k)) slots.set(k, []); slots.get(k).push(b); }
+  const keys = [...slots.keys()].sort((a,b)=>a-b);
+
+  const dayBtns = DAYS.map(k => `<button class="daybtn${k===today?" today":""}" data-pickday="${k}" aria-pressed="${k===d}"><b>${esc(fmtDay(k))}</b><span>${esc(dayLabel(k))}</span></button>`).join("");
+  const grpBtns = GROUPS.map(g => `<button class="chipbtn" style="--gc:var(${g.c})" data-dgroup="${g.id}" aria-pressed="${groups.has(g.id)}"><i></i>${esc(g.label)}</button>`).join("");
+  const nowBtn = DAYS.includes(today) ? `<button class="btn" id="jumpNow">Jump to now</button>` : "";
+
+  let html = `<div class="listhead"><div><h2>${esc(fmtDay(d, true))}</h2><p>Everything on at ${VENUE} this day, in Sydney time (AEDT). Click anything for its room, time, abstract and links. Each poster session lists the posters that match your interests first.</p></div>${nowBtn}</div>
+    <div class="daybar" role="group" aria-label="Day">${dayBtns}</div>
+    <div class="groupbar" role="group" aria-label="Kinds of event">${grpBtns}<button class="chipbtn" id="dayMatch" aria-pressed="${state.dayMatchOnly}">Only events matching my interests</button></div>
+    ${state.q?activeFilterChips():""}`;
+  if (!keys.length) return html + `<div class="empty"><b>Nothing matches on this day</b>Clear the search or the event-type filter, or pick another day.</div>`;
+  html += `<div class="timeline">`;
+  const rows = [];
+  for (const k of keys) {
+    const bs = slots.get(k);
+    const now = bs.some(b => isNow({start:b.st, end:b.en}));
+    const ends = [...new Set(bs.map(b=>b.en ? +new Date(b.en) : 0))];
+    let row = `<div class="trow${now?" now":""}" ${now?'id="nowrow"':""}><div class="t">${k===Infinity?"TBA":fmtTime(new Date(k).toISOString())}${ends.length===1&&ends[0]?`<small>until ${fmtTime(new Date(ends[0]).toISOString())}</small>`:""}${now?`<span class="nowtag">Now</span>`:""}</div><div class="stack">`;
+    bs.sort((a,b)=>{ const o = {poster:0, orals:1, event:2}; return o[a.kind]-o[b.kind] || (b.e?.score||0)-(a.e?.score||0); });
+    for (const b of bs) row += b.kind === "poster" ? posterBlock(b, re) : b.kind === "orals" ? oralsBlock(b) : eventCard(b.e, {showDay:false});
+    row += `</div></div>`;
+    const lastEnd = Math.max(...ends);
+    rows.push({row, past: k !== Infinity && lastEnd > 0 && lastEnd < Date.now()});
+  }
+  const past = rows.filter(r => r.past), rest = rows.filter(r => !r.past);
+  if (past.length) html += `<details class="earlier"><summary>Earlier ${d === today ? "today" : "this day"} · ${past.length} time slot${past.length === 1 ? "" : "s"} already over <span>show ▾</span></summary>${past.map(r => r.row).join("")}</details>`;
+  html += rest.map(r => r.row).join("");
+  if (!rest.length && past.length) html += `<div class="empty"><b>Everything on this day is over</b>Open “Earlier” above, or pick another day.</div>`;
+  return html + `</div>`;
+}
+function posterBlock(b, re){
+  const s = b.s, ps = b.ps.slice().sort((x,y)=>y.score-x.score);
+  const match = ps.filter(isForYou);
+  const exp = state.expanded.has(s.s);
+  const show = exp ? ps.slice(0, 40) : (match.length ? match : ps).slice(0, 6);
+  const savedHere = s.papers.filter(p=>getItem(p.key)?.saved).length;
+  return `<section class="block" style="--gc:var(--g-poster)">
+    <div class="meta"><span class="badge g">Poster session</span><span class="where">${fmtTime(s.st)}–${fmtTime(s.en)}</span><span class="where">${esc(s.room)}, ${VENUE}</span><span class="lvl">${esc(whereLine(s.room))}</span></div>
+    <h4>${esc(sessShort(s.s))}</h4>
+    <div class="sub">${s.papers.length.toLocaleString()} posters${state.q?` · ${ps.length} match “${esc(state.q)}”`:""} · <b>${match.length}</b> match your interests${savedHere?` · ${savedHere} saved`:""}. ${exp?"Showing the 40 most relevant.":match.length?"Top matches:":"Most relevant:"}</div>
+    <div class="mini">${show.map(p=>miniPaper(p, re)).join("")}</div>
+    <div class="blockfoot">
+      <button class="btn" data-expand="${esc(s.s)}">${exp?"Show fewer":"Show more here"}</button>
+      <button class="btn primary" data-gosession="${esc(s.s)}">Browse all ${s.papers.length.toLocaleString()} posters</button>
+    </div>
+  </section>`;
+}
+function oralsBlock(b){
+  const l = b.list, re = hlRegex();
+  const talks = o => P.filter(p => p.os && p.os.s === o.title && matchQ(p.hay)).sort((x,y)=>y.score-x.score);
+  const OD = ((DATA.orals || {})[dayKey(b.st)]) || {};
+  const extra = o => { const m = (o.title || "").match(/\b(\d[A-Z])\b/); return m ? OD[m[1]] : null; };
+  const known = l.some(o => talks(o).length || extra(o));
+  const track = o => { const ts = talks(o), x = extra(o); return `<div class="sub" style="margin-top:6px"><b style="color:var(--ink)">${esc(sessShort(o.title))}</b> · ${esc((x && x.room) || o.room || "room TBA")} · <a href="${esc(o.url)}" target="_blank" rel="noopener">track page ↗</a></div>${x && x.pick ? `<div class="whybox" style="padding:8px 12px">${esc(x.pick)}</div>` : ""}${ts.length?`<div class="mini">${ts.map(p=>miniPaper(p, re)).join("")}</div>`:""}${!ts.length && x ? `<div class="mini">${x.talks.map(([t, ti, f]) => `<div class="mrow" style="cursor:default;grid-template-columns:52px minmax(0,1fr)"><span class="mono" style="font-size:.8rem;color:var(--muted);padding-top:2px">${esc(t)}</span><h5>${f ? `<span class="tier must" style="margin-right:6px">For you</span>` : ""}${hl(ti, re)}</h5></div>`).join("")}</div>` : ""}`; };
+  return `<section class="block" style="--gc:var(--g-oral)">
+    <div class="meta"><span class="badge g">Oral sessions</span><span class="where">${fmtTime(b.st)}–${fmtTime(b.en)}</span><span>${l.length} parallel tracks</span></div>
+    <h4>${esc(l.map(o=>o.title.replace(/^(Sydney )?Orals?( Session)? /,"").split(" ")[0]).join(" · "))}</h4>
+    ${known ? l.map(track).join("") : `<div class="sub">Oral talks run in parallel rooms. The programme does not yet say which paper is in which track; open a track for its room and talk list.</div>
+    <div class="links">${l.map(o=>`<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(sessShort(o.title))} ↗</a>`).join("")}</div>`}
+  </section>`;
+}
+
+/* ---------- AI recommendation ---------- */
+const TIER = {must:"Must see", top:"Top pick", good:"Worth a look", alt:"Alternative"};
+const RGROUP = {expo:"Expo", tutorial:"Tutorials", talk:"Invited talks", workshop:"Workshops"};
+function prepRecs(){
+  RECS = DATA.recs; REC.clear();
+  if (!RECS) return;
+  for (const it of RECS.items) REC.set((it.k === "e" ? "e" : "p") + it.id + (it.k === "o" ? ":oral" : ""), it);
+  for (const it of RECS.items) if (it.k === "p") { const p = byId.get(it.id); if (p) p.cur = it; }
+}
+function catBadge(p){
+  const c = p.cur; if (!c || !RECS.cats) return "";
+  return `<span class="tier ${c.tier}" title="${esc(RECS.cats[c.cat].label)}">Claude pick · ${esc(RECS.cats[c.cat].short)}</span>${c.new?`<span class="tier newpick" title="Added in the December programme update">New</span>`:""}`;
+}
+function catChips(counts){
+  if (!RECS || !RECS.cats) return "";
+  return `<div class="checks" role="group" aria-label="Study type">${Object.entries(RECS.cats).map(([k,c]) => `<button class="chipbtn" data-cat="${k}" aria-pressed="${state.catFilter===k}" title="${esc(c.note)}">${esc(c.label)} <span class="mono">${counts[k]||0}</span></button>`).join("")}</div>`;
+}
+function faHtml(id){ return faBlock(RECS && RECS.fa && RECS.fa[id]); }
+function faBlock(t){
+  if (!t) return "";
+  return `<div class="fa" lang="fa">${t.split("\n").map(l => { const i = l.indexOf(":"); return i > 0 && i < 20 ? `<p><b>${esc(l.slice(0,i))}:</b>${esc(l.slice(i+1))}</p>` : `<p>${esc(l)}</p>`; }).join("")}</div>`;
+}
+function recRow(x, it, isPaper){
+  if (isPaper) return paperCard(x, hlRegex());
+  const st = startOf(x), en = endOf(x), room = x.room;
+  return `<article class="ecard" style="--gc:var(${G[x.g].c})" data-ekey="${x.key}" tabindex="0">
+    <div class="meta">${it.tier?`<span class="tier ${it.tier}">${TIER[it.tier]}</span>`:""}<span class="badge g">${esc(typeLabel(x.type))}</span>${prepChip(x)}<span class="where">${st ? fmtTime(st)+"–"+fmtTime(en) : "TBA"}</span><span class="where">${esc(room||"Room not listed yet")}</span>${roomInfo(room)?`<span class="lvl">${esc(whereLine(room))}</span>`:""}</div>
+    <h4>${esc(x.title)}</h4>
+    ${x.people.length?`<div class="authors">${esc(x.people.slice(0,5).join(", "))}${x.people.length>5?" +"+(x.people.length-5):""}</div>`:""}
+    ${starBtn(x.key, "event")}
+    <p class="why" style="grid-column:1/-1;margin:2px 0 0;font-size:.88rem"><b>Why:</b> ${esc(it.why)}</p>
+  </article>`;
+}
+function renderRecs(){
+  if (!RECS) return `<div class="empty"><b>Recommendations did not load</b>Reload the page.</div>`;
+  const evItems = RECS.items.filter(i=>i.k==="e").map(i=>({it:i, x:evById.get(i.id)})).filter(r=>r.x);
+  const allP = RECS.items.filter(i=>i.k==="p").map(i=>({it:i, x:byId.get(i.id)})).filter(r=>r.x);
+  const catCounts = {}; for (const r of allP) catCounts[r.it.cat] = (catCounts[r.it.cat]||0) + 1;
+  const pItems = state.catFilter ? allP.filter(r => r.it.cat === state.catFilter) : allP;
+  const oItems = RECS.items.filter(i=>i.k==="o").map(i=>({it:i, x:byId.get(i.id)})).filter(r=>r.x);
+  const nMust = pItems.filter(r=>r.it.tier==="must").length + evItems.filter(r=>r.it.tier==="top").length;
+  const days = [...new Set([...evItems.map(r=>r.x.day), ...pItems.map(r=>r.x.day)])].filter(Boolean).sort();
+  let html = `<div class="listhead"><div><h2>AI recommendation</h2><p>A day-by-day plan picked by Claude from the full Sydney programme, with a reason for each pick. <span class="mono">${evItems.length} talks &amp; workshops · ${pItems.length} posters</span></p></div>
+    <button class="btn primary" id="addTop">Add ${nMust} must-see &amp; top picks to My schedule</button></div>
+    ${catChips(catCounts)}${state.catFilter?`<p class="hint" style="font-size:.85rem">${esc(RECS.cats[state.catFilter].note)}</p>`:""}
+    <div class="recintro"><p><b>Your profile:</b> ${esc(RECS.profile)}</p><p>Each day lists talks, tutorials and workshops first, then posters by session. <b>Must see</b> and <b>Top pick</b> are the core of the plan; <b>Worth a look</b> fills spare time; <b>Alternative</b> runs at the same time as a top pick. Click any card to open its details on the right: abstract, Farsi summary with how it relates to your work, room, links and the ask-Claude box. Picks were made on ${esc(RECS.generated)} from titles and abstracts.</p></div>`;
+  for (const d of days) {
+    const evs = evItems.filter(r=>r.x.day===d).sort((a,b)=>(a.x.start||"").localeCompare(b.x.start||"") || (a.it.tier==="alt") - (b.it.tier==="alt"));
+    const ps = pItems.filter(r=>r.x.day===d);
+    if (state.catFilter && !ps.length) continue;
+    html += `<section class="recday"><h3>${esc(fmtDay(d, true))}</h3>${RECS.days[d]?`<p class="dnote">${esc(RECS.days[d])}</p>`:""}`;
+    if (evs.length && !state.catFilter) {
+      const groups = [...new Set(evs.map(r=>r.it.group))];
+      for (const g of groups) html += `<div class="recgrp"><h4>${esc(RGROUP[g]||g)}</h4><div class="list">${evs.filter(r=>r.it.group===g).map(r=>recRow(r.x, r.it, false)).join("")}</div></div>`;
+    }
+    if (ps.length) {
+      const sess = [...new Set(ps.map(r=>r.x.s))].sort((a,b)=>+new Date(SESSIONS.get(a).st) - +new Date(SESSIONS.get(b).st));
+      html += `<div class="recgrp"><h4>Posters</h4>`;
+      for (const s of sess) {
+        const S = SESSIONS.get(s), rows = ps.filter(r=>r.x.s===s).sort((a,b)=>b.x.score-a.x.score);
+        html += `<div class="recsess"><div class="sesshead"><b>${esc(sessShort(s))}</b><span>${fmtTime(S.st)}–${fmtTime(S.en)} · ${esc(S.room)} · ${esc(whereLine(S.room))}</span><span>${rows.filter(r=>r.it.tier==="must").length} must see · ${rows.length} picks of ${S.papers.length}</span></div><div class="list">${rows.map(r=>recRow(r.x, r.it, true)).join("")}</div></div>`;
+      }
+      html += `</div>`;
+    }
+    if (!state.catFilter && oItems.length && SESSIONS.size && [...E].some(e=>e.g==="oral" && e.day===d)) {
+      const o = oItems.filter(r => r.x.os && r.x.os.st && dayKey(r.x.os.st) === d);
+      html += `<div class="recgrp"><h4>Oral talks, 15:30–16:30</h4>${o.length ? `<div class="list">${o.map(r=>recRow(r.x, r.it, true)).join("")}</div>` : `<p class="dnote">${esc(RECS.orals_note)} <button class="linkish" id="goOrals">See the closest oral papers</button></p>`}</div>`;
+    }
+    html += `</section>`;
+  }
+  if (!state.catFilter) html += `<section class="recday" id="recOrals"><h3>Oral papers to watch</h3><p class="dnote">${esc(RECS.orals_note)}</p><div class="list">${oItems.map(r=>recRow(r.x, r.it, true)).join("")}</div></section>`;
+  return html;
+}
+
+/* ---------- Farsi summaries & ask Claude about an item ---------- */
+const ARTIFACT_URL = location.href.split("#")[0];
+const faCache = new Map(Object.entries(LS.get("fa", {})));
+let faCol = null, samplerP = null;
+const faBusy = new Set();
+function persistFa(){ LS.set("fa", Object.fromEntries(faCache)); }
+function sampler(){ if (!samplerP) samplerP = (window.claude && window.claude.use) ? window.claude.use("sample").catch(()=>null) : Promise.resolve(null); return samplerP; }
+function itemRef(key){ return key[0] === "p" ? "P" + key.slice(1) : key[0] === "e" ? "E" + key.slice(1) : key[0] === "c" ? "C-" + key.slice(1) : "My company " + key.slice(1); }
+function itemLink(key){ return ARTIFACT_URL + "#" + key; }
+function refText(key){
+  if (key[0] === "c" || key[0] === "u") { const c = companyOf(key); return `NeurIPS 2026 Sydney expo, ${c.name}${c.booth ? ", booth " + c.booth : ""}\n${key[0]==="c" ? itemLink(key) : ""}`; }
+  const x = key[0] === "p" ? byId.get(key.slice(1)) : evById.get(key.slice(1));
+  return `NeurIPS 2026 Sydney, ${itemRef(key)}: "${key[0]==="p" ? x.t : x.title}" (${fmtWhen(x)}, ${key[0]==="p" ? x.r + ", " + sessShort(x.s) : (x.room || "room TBA")})\n${itemLink(key)}`;
+}
+function faTextFor(p){ return (RECS && RECS.fa && RECS.fa[p.i]) || faCache.get(p.i) || ""; }
+function faSection(p){
+  const pre = RECS && RECS.fa && RECS.fa[p.i], gen = faCache.get(p.i);
+  if (pre) return faBlock(pre) + `<div class="fanote" lang="fa">نوشته‌شده توسط Claude از روی abstract.</div>`;
+  if (gen) return faBlock(gen) + `<div class="fanote" lang="fa">ساخته‌شده با Claude از روی abstract (ممکنه اشتباه داشته باشه).</div>`;
+  return "";
+  if (!p.ab) return `<div class="facta"><p lang="fa">abstract این مقاله در دسترس نیست، پس خلاصه‌ی فارسی ساخته نمی‌شه.</p></div>`;
+  if (faBusy.has(p.i)) return `<div class="facta"><p lang="fa">در حال نوشتن خلاصه…</p></div>`;
+  return `<div class="facta"><p lang="fa">برای این مقاله هنوز خلاصه‌ی فارسی نداریم. با یه کلیک Claude از روی abstract می‌نویسه (گپ، کاری که کردن، نتیجه) و برای دفعه‌ی بعد ذخیره می‌شه.</p><button class="btn primary" data-genfa="${p.i}" lang="fa">ساخت خلاصه‌ی فارسی</button></div>`;
+}
+function refreshFaBox(){ const k = state.open; if (k && k[0] === "p" && $("#faBox")) $("#faBox").innerHTML = faSection(byId.get(k.slice(1))); }
+const FA_INSTR = `Summarise this research paper for a PhD researcher in ML for biology, in casual, conversational but highly technical Farsi (خودمونی و فنی).
+Write exactly three lines, each starting with one of these labels:
+گپ: what is missing or broken in prior work, as the authors frame it.
+کاری که کردن: what they propose and how it technically works (model, objective, key tricks).
+نتیجه: what they show, with numbers only if the abstract gives them.
+Keep ML terms in English (flow matching, optimal transport, SDE, benchmark names...). Use only what the abstract says; never invent numbers or claims. No preamble, no markdown, no title: just the three lines.`;
+async function genFa(id){
+  const p = byId.get(id); if (!p || faBusy.has(id)) return;
+  const sm = await sampler();
+  if (!sm) { toast("Claude isn't available in this view. Open the page on claude.ai while signed in."); return; }
+  faBusy.add(id); refreshFaBox();
+  const ex = RECS && RECS.fa && RECS.fa["152002"];
+  const prompt = `${FA_INSTR}\n\n${ex ? "Example of the exact style and length:\n" + ex + "\n\n" : ""}Paper title: ${p.t}\nAbstract: ${p.ab}`;
+  try {
+    const r = await sm(prompt, {modelTier:"default", onText: u => { if (state.open === "p"+id && $("#faBox")) $("#faBox").innerHTML = faBlock(u.text); }});
+    const t = (r.text || "").trim();
+    if (t) { faCache.set(id, t); persistFa(); if (faCol) faCol.doc(id).set({t, at: Date.now()}).catch(()=>{}); }
+  } catch (e) {
+    toast(e && e.code === "rate_limited" ? "Too many requests just now. Try again in a minute." : e && e.code === "not_granted" ? "Permission to ask Claude was declined for this page." : "Could not write the summary. Try again.");
+  } finally { faBusy.delete(id); refreshFaBox(); }
+}
+
+const chats = new Map();
+function loadChat(key){ if (!chats.has(key)) chats.set(key, LS.get("chat:" + key, [])); return chats.get(key); }
+function saveChat(key){ LS.set("chat:" + key, (chats.get(key) || []).filter(m => !m.pending && !m.err).slice(-30)); }
+function md(t){
+  const lines = esc(t).split(/\n/); let out = "", inList = false;
+  const inline = s => s.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\b([PE])(\d{5,6})\b/g, (m, k, id) => k === "P" && byId.has(id) ? `<button class="linkish" data-key="p${id}">${m}</button>` : k === "E" && evById.has(id) ? `<button class="linkish" data-ekey="e${id}">${m}</button>` : m);
+  for (const l of lines) {
+    const m = l.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)/);
+    if (m) { if (!inList) { out += "<ul>"; inList = true; } out += `<li>${inline(m[1])}</li>`; continue; }
+    if (inList) { out += "</ul>"; inList = false; }
+    if (l.trim()) out += `<p>${inline(l)}</p>`;
+  }
+  return out + (inList ? "</ul>" : "");
+}
+const isRtl = t => /[\u0600-\u06FF]/.test((t || "").replace(/[^A-Za-z\u0600-\u06FF]/g, "").slice(0, 40));
+function chatLogHtml(key){
+  const conv = loadChat(key);
+  return conv.map(m => `<div class="msg ${m.role}${m.err?" err":""}" dir="${isRtl(m.content)?"rtl":"ltr"}">${m.pending && !m.content ? "…" : md(m.content)}</div>`).join("");
+}
+function askSuggestions(key){
+  if (key[0] === "c" || key[0] === "u") return ["این شرکت به کار من مربوطه؟", "Which of their roles fit my profile best?", "What should I ask at their booth?", "Draft a 30-second intro I can say at their booth"];
+  return key[0] === "p"
+    ? ["این کار رو خیلی ساده توضیح بده", "اصطلاحات فنی کلیدی‌ش رو توضیح بده", "How could I use this for spatial transcriptomics?", "What should I ask the authors at the poster?"]
+    : ["این جلسه به درد من می‌خوره؟", "What will this session likely cover?"];
+}
+function askSection(key){ return "";
+  return `<div class="sec"><h3>Ask Claude about this ${key[0]==="p"?"paper":key[0]==="e"?"event":"company"}</h3>
+    <div class="ask" id="askBox">
+      <p class="hint">Ask in Farsi or English, e.g. «ساختار مرتبه بالا یعنی چی توی این کار؟». Claude sees ${key[0]==="p"?"this paper's title, authors, abstract and session, not the full paper":key[0]==="e"?"this event's details":"this company's description, its matching jobs, its Sydney papers and your notes"}. Your ID for chats elsewhere is <b>${itemRef(key)}</b>.</p>
+      <div class="chatlog" id="chatLog">${chatLogHtml(key)}</div>
+      <div class="chips">${askSuggestions(key).map(q=>`<button data-askq="${esc(q)}">${esc(q)}</button>`).join("")}${loadChat(key).length?`<button data-askclear="${key}">Clear chat</button>`:""}</div>
+      <div class="askrow"><textarea id="askq" rows="2" placeholder="سؤالت رو بنویس… / Type your question…" dir="auto"></textarea><button class="btn primary" id="askSend">Ask</button></div>
+    </div></div>`;
+}
+function askUnavailable(key){
+  return `Asking Claude from the page isn't available in this view (it works on claude.ai when signed in). You can still ask in any Claude chat: <button class="linkish" data-copyref="${key}">copy ${itemRef(key)} with its title and link</button>, paste it, and add your question.`;
+}
+function itemContext(key){
+  if (key[0] === "c" || key[0] === "u") {
+    const c = companyOf(key), it = getItem(key) || {};
+    const ps = (c.rel_papers || []).concat((c.papers || []).filter(i => !(c.rel_papers || []).includes(i))).slice(0, 15).map(i => byId.get(i)).filter(Boolean);
+    return `Company: ${c.name}${c.group ? " (" + CGROUP[c.group] + ", " + c.tier + " sponsor)" : " (added by the user from an email)"}\nTagline: ${c.tagline || ""}\nAbout: ${c.blurb || ""}\nUK: ${c.uk ? [c.uk.hq && "headquartered in the UK", c.uk.jobs ? c.uk.jobs + " open roles in the UK (" + (c.uk.research||[]).map(j=>j.title).join("; ") + ")" : "", c.uk.office && !c.uk.jobs ? "has a UK office" : ""].filter(Boolean).join(", ") || "no UK presence found" : "unknown"}. The user lives in the UK and prefers UK-based roles.\nBooth: ${it.booth || c.booth || "not known"}; expo in Halls 5–7, Exhibition Centre level 4\nRelevant open roles: ${(c.jobs || []).map(j => j.title + " (" + j.loc + ")").join("; ") || (c.roles || "none found automatically")}\nLinks: ${[c.url, c.careers, ...(c.links || [])].filter(Boolean).join(" ")}\nTheir Sydney papers (${c.n_papers || 0}): ${ps.map(p => p.t).join(" | ") || "none found"}\nFrom the company's invitation email to the user: ${c.email ? (c.email.summary || "") + " Roles: " + (c.email.roles || "") + " Events: " + (COMP.extra_events || []).filter(x => x.company === c.name).map(x => x.title + " (" + fmtWhen(x) + ")").join("; ") : "none"}\nUser's notes: ${it.note || c.note || ""}`;
+  }
+  if (key[0] === "p") {
+    const p = byId.get(key.slice(1));
+    const fa = faTextFor(p);
+    return `ID: ${itemRef(key)}\nTitle: ${p.t}\nType: ${DEC[p.d]} paper, NeurIPS 2026 main track\nPoster session: ${p.s}, ${fmtWhen(p)} (Sydney time), ${p.r}, ICC Sydney\nAuthors: ${p.a.slice(0,25).map(a=>a[0]+(a[1]?" ("+a[1]+")":"")).join("; ")}${p.a.length>25?"; …":""}\nAbstract: ${p.ab || "(not available)"}${fa ? "\nFarsi summary shown to the user:\n" + fa : ""}`;
+  }
+  const e = evById.get(key.slice(1));
+  return `ID: ${itemRef(key)}\nTitle: ${e.title}\nType: ${typeLabel(e.type)}\nWhen: ${fmtWhen(e)} (Sydney time)\nRoom: ${e.room || "not listed"}, ICC Sydney\n${/ws|tut|comm/.test(e.g)?"Organizers":"Speakers"}: ${e.people.join("; ") || "not listed"}\nDescription: ${e.ab || "(none in the programme data)"}`;
+}
+const ASK_SYS = "";
+const GEN_SYS = "";
+function generalContext(){
+  const now = new Date(), today = dayKey(now.toISOString()), i = DAYS.indexOf(today);
+  const near = new Set([today, DAYS[i + 1] || DAYS[0]].filter(Boolean));
+  const evLine = e => `E${e.id} | ${e.start ? fmtDay(e.day) + " " + fmtTime(e.start) + "-" + fmtTime(e.end) : "TBA"} | ${typeLabel(e.type)} | ${e.title} | ${e.room || "room TBA"}`;
+  const pLine = p => `P${p.i} | ${p.st ? fmtDay(p.day) + " " + fmtTime(p.st) + "-" + fmtTime(p.en) : "TBA"} | ${DEC[p.d]} poster, ${sessShort(p.s)}, ${p.r}${p.pos && p.pos !== "None" ? " board " + p.pos : ""} | ${p.t}`;
+  const line = k => k[0] === "p" ? (byId.get(k.slice(1)) ? pLine(byId.get(k.slice(1))) : "") : (evById.get(k.slice(1)) ? evLine(evById.get(k.slice(1))) : "");
+  const saved = [...items.entries()].filter(([k, v]) => v.saved && (k[0] === "p" || k[0] === "e")).map(([k, v]) => line(k) + (v.note ? " | note: " + v.note.replace(/\n+/g, " ") : "")).filter(Boolean);
+  const recs = RECS ? RECS.items.map(it => { const k = (it.k === "e" ? "e" : "p") + it.id; const l = line(k); return l ? `${l} | ${it.tier}: ${it.why}` : ""; }).filter(Boolean) : [];
+  const prog = E.filter(e => near.has(e.day) && e.g !== "social").sort((a, b) => (a.start || "").localeCompare(b.start || "")).map(evLine);
+  const booths = [...items.entries()].filter(([k, v]) => (k[0] === "c" || k[0] === "u") && (v.saved || v.status || v.booth)).map(([k, v]) => `${companyOf(k).name}${v.booth ? " booth " + v.booth : ""}${v.status ? " (" + v.status + ")" : ""}`);
+  return `Now in Sydney: ${fmtDay(today, true)} ${fmtTime(now.toISOString())} AEDT\nProfile: ${RECS ? RECS.profile : ""}\nDay notes: ${RECS ? Object.entries(RECS.days).map(([d, n]) => fmtDay(d) + ": " + n).join(" / ") : ""}\nExpo hall: ${EXPO}\n\n== SAVED SCHEDULE (${saved.length}) ==\n${saved.join("\n") || "none"}\n\n== PREP NOTES READY ==\n${((DATA.prep || {}).preps || []).map(p => "E" + p.event + " | " + p.title + " | parts: " + (p.parts || []).map(x => x.part + " (" + x.topics.map(t => t.title).join("; ") + ")").join(" / ")).join("\n") || "none"}\n\n== MY TALK NOTES ==\n${((DATA.notes || {}).notes || []).map(n => fmtDay(n.day) + " " + n.time + " | " + n.title + " | " + (n.tldr || "")).join("\n") || "none"}\n\n== BOOTH LIST ==\n${booths.join("; ") || "none"}\n\n== CLAUDE'S RECOMMENDED PICKS ==\n${recs.join("\n")}\n\n== FULL PROGRAMME TODAY AND TOMORROW (talks, tutorials, workshops, expo) ==\n${prog.join("\n")}`;
+}
+function renderAsk(){
+  const sugg = ["الان چی کار کنم؟", "What's best for me this afternoon?", "برنامه‌ی فردا رو برام بچین", "Where is the Darling Harbour Theatre?", "Explain sparse autoencoders simply", "Which booths should I visit for UK jobs?"];
+  const has = loadChat("g").length;
+  return `<div class="listhead"><div><h2>Ask Claude</h2><p>Ask anything about the conference or your research, in Farsi or English. Claude sees the current time, your saved schedule and notes, its recommended picks, today's and tomorrow's programme and your booth list. Paper and event IDs in answers are clickable.</p></div></div>
+    <div class="ask" id="gBox"><p class="hint">Enter to send, Shift+Enter for a new line.</p>
+      <div class="chatlog" id="gLog">${chatLogHtml("g")}</div>
+      <div class="chips">${sugg.map(q => `<button data-askg="${esc(q)}">${esc(q)}</button>`).join("")}${has ? `<button data-askclear="g">Clear chat</button>` : ""}</div>
+      <div class="askrow"><textarea id="gq" rows="2" placeholder="سؤالت رو بنویس… / Type your question…" dir="auto"></textarea><button class="btn primary" id="gSend">Ask</button></div>
+    </div>`;
+}
+async function sendAsk(key, preset){
+  const G_ = key === "g";
+  const qa = $(G_ ? "#gq" : "#askq");
+  const q = (preset || (qa && qa.value) || "").trim();
+  if (!q) return;
+  const conv = loadChat(key);
+  if (conv.some(m => m.pending)) return;
+  const sm = await sampler();
+  if (!sm) { const a = $(G_ ? "#gBox" : "#askBox"); if (a) a.querySelector(".hint").innerHTML = G_ ? "Asking Claude from the page isn't available in this view. Open Paper Atlas on claude.ai while signed in." : askUnavailable(key); return; }
+  if (qa && !preset) qa.value = "";
+  conv.push({role:"user", content:q});
+  const ans = {role:"assistant", content:"", pending:true};
+  conv.push(ans);
+  const paint = () => { const L = $(G_ ? "#gLog" : "#chatLog"); if ((G_ ? state.tab === "ask" : state.open === key) && L) { L.innerHTML = chatLogHtml(key); L.lastElementChild?.scrollIntoView({block:"nearest"}); } };
+  paint();
+  const hist = conv.filter(m => m !== ans && !m.err);
+  const messages = hist.map((m, i) => ({role:m.role, content: i === 0 ? (G_ ? `${GEN_SYS}\n\n=== CONTEXT ===\n${generalContext()}\n\n=== QUESTION ===\n${m.content}` : `${ASK_SYS}\n\n=== ITEM ===\n${itemContext(key)}\n\n=== QUESTION ===\n${m.content}`) : m.content}));
+  try {
+    const r = await sm(messages, {modelTier:"default", cache:false, onText: u => { ans.content = u.text; paint(); }});
+    ans.content = r.text || ans.content;
+  } catch (e) {
+    ans.err = true;
+    ans.content = e && e.code === "rate_limited" ? "Too many requests just now. Try again in a minute." : e && e.code === "not_granted" ? "Permission to ask Claude was declined for this page." : e && e.code === "prompt_too_large" ? "This chat got too long. Clear it and ask again." : "Something went wrong. Try again.";
+  } finally { ans.pending = false; saveChat(key); paint(); }
+}
+async function copyText(t, okMsg){
+  try { await navigator.clipboard.writeText(t); toast(okMsg); }
+  catch { const ta = document.createElement("textarea"); ta.value = t; ta.style.cssText = "position:fixed;inset:30% 10% auto;z-index:70;width:80%;height:120px"; document.body.appendChild(ta); ta.select(); toast("Copy blocked here. The text is selected, press Ctrl/Cmd+C"); setTimeout(()=>ta.remove(), 12000); }
+}
+function openFromHash(){
+  const h = (location.hash || "").slice(1);
+  if (/^p\d+$/.test(h) && byId.get(h.slice(1))) openPaper(h);
+  else if (/^e\d+$/.test(h) && evById.get(h.slice(1))) openEvent(h);
+  else if (/^c[a-z0-9-]+$/.test(h) && compByKey.has(h)) openCompany(h);
+}
+
+/* ---------- Companies & jobs ---------- */
+let COMP = null;
+const compByKey = new Map();
+const CGROUP = {bio:"Biology & health", lab:"Big AI labs", academic:"Research institutes & universities", other:"Other AI companies", quant:"Quant & finance", publisher:"Publishers"};
+const CCOL = {bio:"--g-comm", lab:"--g-talk", academic:"--g-tut", other:"--g-expo", quant:"--g-ws", publisher:"--g-expo"};
+const EXPO = "Expo hall: Halls 5–7, Exhibition Centre level 4. Open Mon 7 Dec 11:00–19:00, Tue 8 and Wed 9 Dec 9:00–17:00, Thu 10 Dec 9:00–13:00.";
+const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+const safeUrl = u => /^https?:\/\/\S+$/i.test((u || "").trim()) ? u.trim() : "";
+function prepCompanies(){
+  COMP = DATA.companies; if (!COMP) return;
+  for (const c of COMP.companies) {
+    c.key = "c" + slugify(c.name);
+    c.hay = (c.name + " " + c.tagline + " " + c.blurb + " " + c.jobs.map(j => j.title).join(" ")).toLowerCase();
+    compByKey.set(c.key, c);
+  }
+  for (const x of (COMP.extra_events || [])) {
+    if (evById.has(x.id)) continue;
+    const e = {...x, links: [], abstract: x.ab, city: "sydney", url: ""};
+    e.key = "e" + e.id; e.day = dayKey(e.start); e.ckey = "c" + slugify(x.company);
+    e.hay = (e.title + " " + e.people.join(" ") + " " + e.type + " " + e.room + " " + e.ab + " " + x.company).toLowerCase();
+    e.hits = {}; for (const t of TOPICS) e.hits[t.id] = countHits(t, e.title, e.ab);
+    E.push(e); evById.set(e.id, e);
+  }
+}
+function companyOf(key){
+  if (key[0] === "c") return compByKey.get(key) || {name:key};
+  const it = getItem(key) || {};
+  return {name: it.name || "Company", booth: it.booth, tagline: it.roles ? "Roles: " + it.roles : "", blurb: "", links: [it.research, it.jobsLink].filter(Boolean), roles: it.roles, note: it.note, jobs: [], papers: [], rel_papers: [], n_papers: 0};
+}
+function userCompanies(){ return [...items.entries()].filter(([k, v]) => k[0] === "u" && v.kind === "u").map(([k]) => k); }
+function ukPills(c){
+  const u = c.uk || {}, out = [];
+  if (u.hq) out.push(`<span class="ukpill" title="Headquartered in the UK">UK-based</span>`);
+  if (u.jobs) out.push(`<span class="ukpill" title="Open roles located in the UK on their job board">${u.jobs} UK role${u.jobs===1?"":"s"}${u.n_research?`, ${u.n_research} research`:""}</span>`);
+  else if (u.office && !u.hq) out.push(`<span class="ukpill soft" title="UK office from general knowledge; their job board can't be read automatically">UK office</span>`);
+  return out.join("");
+}
+const isUK = c => !!(c.uk && (c.uk.hq || c.uk.office));
+function compCard(c){
+  const it = getItem(c.key) || {};
+  return `<article class="ecard" style="--gc:var(${CCOL[c.group]})" data-ckey="${c.key}" tabindex="0">
+    <div class="meta">${ukPills(c)}<span class="badge g">${esc(CGROUP[c.group])}</span><span>${esc(c.tier)} sponsor</span>${(it.booth || c.email?.booth)?`<span class="where">Booth ${esc(it.booth || c.email.booth)}</span>`:""}${c.email?`<span class="status-pill" title="Details from an invitation email you received">From your email</span>`:""}${it.status?`<span class="status-pill">${it.status==="visited"?"Visited":"To visit"}</span>`:""}${it.note?`<span class="status-pill">Note</span>`:""}</div>
+    <h4>${hl(c.name, null)}</h4>
+    <div class="authors">${esc(c.tagline)}</div>
+    ${starBtn(c.key, "company")}
+    <div class="tags"><span class="tag" style="--c:var(--t-bio)">${c.jobs_total == null ? "Jobs: see careers page" : `${c.n_jobs} relevant job${c.n_jobs===1?"":"s"} of ${c.jobs_total}`}</span><span class="tag" style="--c:var(--t-ot)">${c.n_papers} Sydney paper${c.n_papers===1?"":"s"}${c.rel_papers.length?`, ${c.rel_papers.length} near your work`:""}</span>${c.jobs.slice(0,2).map(j=>`<span class="tag" style="--c:var(--t-xai)">${esc(j.title)}</span>`).join("")}</div>
+  </article>`;
+}
+function userCard(key){
+  const it = getItem(key) || {};
+  return `<article class="ecard" style="--gc:var(--accent)" data-ckey="${key}" tabindex="0">
+    <div class="meta"><span class="badge g">From your email</span>${it.booth?`<span class="where">Booth ${esc(it.booth)}</span>`:""}${it.status?`<span class="status-pill">${it.status==="visited"?"Visited":"To visit"}</span>`:""}</div>
+    <h4>${esc(it.name || "Company")}</h4>
+    ${it.roles?`<div class="authors">Roles: ${esc(it.roles)}</div>`:""}
+    ${starBtn(key, "company")}
+  </article>`;
+}
+function renderCompanies(){
+  if (!COMP) return `<div class="empty"><b>The company list did not load</b>Reload the page.</div>`;
+  const mine = userCompanies();
+  const marked = COMP.companies.filter(c => { const it = getItem(c.key); return it && (it.saved || it.status || it.booth || it.note); });
+  const counts = {}; for (const c of COMP.companies) counts[c.group] = (counts[c.group] || 0) + 1;
+  let list = COMP.companies.filter(c => (!state.compGroup || c.group === state.compGroup) && (!state.compJobsOnly || c.n_jobs > 0) && (!state.compUK || isUK(c)) && matchQ(c.hay));
+  if (state.compUK) list = list.slice().sort((a, b) => (b.uk.hq - a.uk.hq) || (b.uk.rel - a.uk.rel) || (b.score - a.score));
+  const nUK = COMP.companies.filter(isUK).length;
+  return `<div class="listhead"><div><h2>Companies &amp; jobs</h2><p>All ${COMP.companies.length} sponsors exhibiting in Sydney, ranked by how well they fit your work and the UK: biology and health first, then big labs and research institutes, with UK-based companies and UK roles boosted. Each shows open roles that match your profile (read from their job boards on ${esc(COMP.generated)}) and the papers their researchers present here.</p></div></div>
+    <div class="recintro"><p><b>Where:</b> ${esc(EXPO)} Booth numbers per company aren't published yet; add them from the companies' emails below or at the venue. <button class="linkish" data-showroom="Hall 5">Show on venue map</button></p></div>
+    <details class="vcard" id="addco"${mine.length ? "" : " open"}><summary>Add a company from an invitation email</summary>
+      <p>Paste the email (or its key lines). Claude pulls out the company, booth number, links and roles; check them, then save. You can also fill the fields yourself.</p>
+      <textarea id="emailText" placeholder="Paste the email here…"></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="extractBtn">Extract with Claude</button><span class="hint" id="extractMsg"></span></div>
+      <div class="formgrid">
+        <label>Company<input id="co_name" type="text"></label>
+        <label>Booth number<input id="co_booth" type="text" placeholder="e.g. 57"></label>
+        <label>Research or papers link<input id="co_research" type="url" placeholder="https://…"></label>
+        <label>Jobs link<input id="co_jobs" type="url" placeholder="https://…"></label>
+        <label>Roles they mention<input id="co_roles" type="text"></label>
+        <label>Notes<input id="co_note" type="text" placeholder="Who to ask for, time slots…"></label>
+      </div>
+      <div><button class="btn primary" id="saveCo">Save to my booth list</button></div>
+    </details>
+    ${mine.length || marked.length ? `<section class="recday"><h3>Your booth list</h3><p class="dnote">Companies you saved, marked, or added from emails.</p><div class="list">${mine.map(userCard).join("")}${marked.map(compCard).join("")}</div></section>` : ""}
+    <div class="checks" role="group" aria-label="Company type">${Object.entries(CGROUP).map(([k, l]) => `<button class="chipbtn" data-cgroup="${k}" aria-pressed="${state.compGroup===k}">${esc(l)} <span class="mono">${counts[k]||0}</span></button>`).join("")}<button class="chipbtn" id="compJobs" aria-pressed="${state.compJobsOnly}">Only with matching jobs</button><button class="chipbtn" id="compUK" aria-pressed="${state.compUK}">UK only <span class="mono">${nUK}</span></button></div>
+    ${state.compUK ? `<p class="hint" style="font-size:.85rem">Companies headquartered in the UK, with roles open in the UK on their job board today, or with a known UK office. UK-based first, then those with matching UK roles.</p>` : ""}
+    ${list.length ? `<div class="list">${list.map(compCard).join("")}</div>` : `<div class="empty"><b>No companies match</b>Clear the search or the filters.</div>`}`;
+}
+function emailSection(c){
+  const m = c.email; if (!m) return "";
+  const evs = (COMP.extra_events || []).filter(x => x.company === c.name).map(x => evById.get(x.id)).filter(Boolean);
+  const linked = (m.linked_events || []).map(id => evById.get(id)).filter(Boolean);
+  const all = linked.concat(evs).sort((a, b) => (a.start||"").localeCompare(b.start||""));
+  return `<div class="sec"><h3>From their invitation email</h3><div class="whybox">${esc(m.summary || "")}${m.roles ? `<br><b style="display:inline;text-transform:none;letter-spacing:0;font-size:.85rem;color:var(--ink)">Roles mentioned:</b> ${esc(m.roles)}` : ""}</div>
+    ${all.length ? `<div class="rel" style="margin-top:8px">${all.map(e => `<button data-erel="${e.key}"><b>${esc(e.title)}</b><span>${esc(typeLabel(e.type))} · ${esc(fmtWhen(e))} · ${esc(e.room || "")}</span></button>`).join("")}</div>` : ""}
+    ${m.schedule ? `<details style="margin-top:8px"><summary class="hint" style="cursor:pointer">Full booth presentation schedule (${m.schedule.length} talks)</summary><div class="jobs">${m.schedule.map(r => `<div class="job"><span>${esc(r[3])}</span><div class="meta"><span>${esc(fmtDay(r[0]))} ${esc(r[1])}–${esc(r[2])}</span></div></div>`).join("")}</div></details>` : ""}
+    ${(m.links || []).filter(l => safeUrl(l[1])).length ? `<div class="links" style="margin-top:8px">${m.links.filter(l => safeUrl(l[1])).map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}</div>` : ""}
+    <p class="hint" style="margin-top:6px">Links go to official pages, not the tracking links in the email.</p></div>`;
+}
+function ukLine(c){
+  const u = c.uk || {}, bits = [];
+  if (u.hq) bits.push("<b>UK-based</b> (headquartered in the UK)");
+  if (u.jobs) bits.push(`<b>${u.jobs} open role${u.jobs===1?"":"s"} in the UK</b> on their job board today${u.n_research ? `, ${u.n_research} research or ML role${u.n_research===1?"":"s"}` : ""}${u.rel ? `, ${u.rel} matching your profile` : ""}`);
+  else if (u.office && !u.hq) bits.push("Has a UK office (from general knowledge, not their live job board). Check their careers page for UK roles.");
+  if (!bits.length) bits.push(u.jobs === 0 ? "No UK roles on their job board today." : "No UK presence found.");
+  if (u.careers) bits.push(`<a href="${esc(u.careers)}" target="_blank" rel="noopener">Search their UK jobs ↗</a>`);
+  return bits.join(" · ");
+}
+function openCompany(key){
+  const isUser = key[0] === "u", c = companyOf(key);
+  if (!isUser && !compByKey.has(key)) return;
+  state.open = key;
+  const it = getItem(key) || {};
+  const ps = isUser ? [] : c.rel_papers.concat(c.papers.filter(i => !c.rel_papers.includes(i)).sort((a, b) => (byId.get(b)?.score||0) - (byId.get(a)?.score||0))).map(i => byId.get(i)).filter(Boolean);
+  const links = isUser ? [["Research", safeUrl(it.research)], ["Jobs", safeUrl(it.jobsLink)]].filter(l => l[1]) : [["Website", c.url], ["Careers", c.careers]].filter(l => l[1]);
+  drawer(`
+    <div class="dhead"><span class="badge g" style="--gc:var(${isUser ? "--accent" : CCOL[c.group]})">${esc(isUser ? "From your email" : CGROUP[c.group])}</span>${isUser ? "" : `<button class="idchip" data-copyref="${key}">${esc(itemRef(key))} ⧉</button>`}<span class="sp"></span>
+      <button class="iconbtn" id="dStar" data-k="${key}" aria-pressed="${!!it.saved}"></button>
+      <button class="iconbtn" id="dClose">Close</button></div>
+    <div class="dbody">
+      <h2>${esc(c.name)}</h2>
+      ${c.tagline ? `<p class="abstract" style="color:var(--muted)">${esc(c.tagline)}</p>` : ""}
+      <dl class="ww">
+        <dt>Where</dt><dd><b>Expo, Halls 5–7</b>, Exhibition Centre level 4 · Booth <input class="boothin" id="boothIn" value="${esc(it.booth || c.email?.booth || "")}" placeholder="add #" aria-label="Booth number"></dd>
+        <dt>Open</dt><dd>Mon 7 Dec 11:00–19:00 · Tue 8 and Wed 9 Dec 9:00–17:00 · Thu 10 Dec 9:00–13:00</dd>
+        ${isUser ? "" : `<dt>Sponsor</dt><dd>${esc(c.tier)}</dd>`}
+        ${isUser ? "" : `<dt>UK</dt><dd>${ukLine(c)}</dd>`}
+      </dl>
+      ${links.length ? `<div class="links">${links.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}</div>` : ""}
+      ${c.blurb ? `<div class="sec"><h3>About</h3><p class="abstract">${esc(c.blurb)}</p></div>` : ""}
+      ${emailSection(c)}
+      ${isUser ? (it.roles ? `<div class="sec"><h3>Roles they mention</h3><p class="abstract">${esc(it.roles)}</p></div>` : "") : `<div class="sec"><h3>Open roles that fit you${c.jobs_total != null ? ` (${c.n_jobs} of ${c.jobs_total})` : ""}</h3>${c.jobs.length ? `<div class="jobs">${c.jobs.map(j => `<div class="job"><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)} ↗</a><div class="meta"><span>${esc(j.loc || "")}</span>${j.team?`<span>${esc(j.team)}</span>`:""}${j.tags.map(t=>`<span class="status-pill">${esc(t)}</span>`).join("")}</div></div>`).join("")}</div><p class="hint" style="margin-top:6px">Read from their public job board on ${esc(COMP.generated)}; filtered to research roles near biology, health, generative or dynamical modelling, interpretability, and internships or PhD roles.</p>` : `<p class="abstract" style="color:var(--muted)">${c.jobs_total == null ? "Their job board can't be read automatically." : "None of their current openings matched your profile."} ${c.careers ? "Check their careers page." : ""}</p>`}</div>`}
+      ${!isUser && c.uk && c.uk.research && c.uk.research.length ? `<div class="sec"><h3>Research roles in the UK (${c.uk.n_research})</h3><div class="jobs">${c.uk.research.map(j => `<div class="job"><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)} ↗</a><div class="meta"><span>${esc(j.loc || "")}</span>${j.team?`<span>${esc(j.team)}</span>`:""}${j.tags.map(t=>`<span class="status-pill">${esc(t)}</span>`).join("")}</div></div>`).join("")}</div><p class="hint" style="margin-top:6px">All research, scientist, ML and early-career roles they list in the UK, not only those near biology.</p></div>` : ""}
+      ${ps.length ? `<div class="sec"><h3>Their Sydney papers (${c.n_papers}${c.rel_papers.length ? `, ${c.rel_papers.length} near your work` : ""})</h3><div class="mini">${ps.slice(0, 15).map(p => miniPaper(p, hlRegex())).join("")}</div>${ps.length > 15 ? `<p class="hint" style="margin-top:6px">Showing 15 of ${ps.length}, closest to your work first.</p>` : ""}</div>` : (isUser ? "" : `<div class="sec"><h3>Their Sydney papers</h3><p class="abstract" style="color:var(--muted)">No Sydney paper lists ${esc(c.name)} as an affiliation.</p></div>`)}
+      <div class="sec"><h3>Your plan</h3><div class="statusrow">
+        <button class="chipbtn" data-cstatus="" aria-pressed="${!it.status}">No plan</button>
+        <button class="chipbtn" data-cstatus="tovisit" aria-pressed="${it.status==="tovisit"}">Visit booth</button>
+        <button class="chipbtn" data-cstatus="visited" aria-pressed="${it.status==="visited"}">Visited</button>
+        ${isUser ? `<button class="chipbtn" data-delco="${key}">Remove</button>` : ""}</div></div>
+      <div class="sec note"><h3><label for="note">Notes</label></h3><textarea id="note" placeholder="Who to talk to, which role, what to ask…">${esc(it.note||"")}</textarea></div>
+      ${askSection(key)}
+    </div>`, key);
+  $("#boothIn").addEventListener("input", ev => setItem(key, {booth: ev.target.value.trim(), kind: key[0]}, {debounce:true}));
+}
+const EXTRACT_PROMPT = `Extract details from this email sent to a NeurIPS 2026 attendee by a company exhibiting at the conference. Return JSON only, with keys: "company" (string), "booth" (booth number or location as written, or ""), "research_link" (one URL about their research or papers, or ""), "jobs_link" (one URL for jobs or careers, or ""), "roles" (short comma-separated list of roles or teams they mention, or ""), "notes" (one short sentence with anything useful such as events, times or contact names, or ""). Use only what the email says; copy URLs exactly; do not invent anything.\n\nEMAIL:\n`;
+async function extractEmail(){
+  const t = ($("#emailText")?.value || "").trim(), msg = $("#extractMsg");
+  if (!t) { msg.textContent = "Paste an email first."; return; }
+  const sm = await sampler();
+  if (!sm) { msg.textContent = "Claude isn't available in this view. Fill the fields by hand."; return; }
+  msg.textContent = "Reading the email…";
+  try {
+    const r = await sm.json(EXTRACT_PROMPT + t.slice(0, 12000), {modelTier:"quick"});
+    $("#co_name").value = r.company || ""; $("#co_booth").value = r.booth || "";
+    $("#co_research").value = safeUrl(r.research_link); $("#co_jobs").value = safeUrl(r.jobs_link);
+    $("#co_roles").value = r.roles || ""; $("#co_note").value = r.notes || "";
+    msg.textContent = "Check the fields, then save.";
+  } catch (e) { msg.textContent = e && e.code === "rate_limited" ? "Too many requests just now. Try again in a minute." : "Couldn't read that email. Fill the fields by hand."; }
+}
+function saveCompany(){
+  const name = ($("#co_name").value || "").trim();
+  if (!name) { toast("Add the company name first"); return; }
+  const f = {booth: $("#co_booth").value.trim(), research: safeUrl($("#co_research").value), jobsLink: safeUrl($("#co_jobs").value), roles: $("#co_roles").value.trim(), note: $("#co_note").value.trim()};
+  const n = name.toLowerCase();
+  const first = x => x.toLowerCase().split(/[\s,(/]+/)[0];
+  const match = COMP && (COMP.companies.find(c => c.name.toLowerCase() === n) || COMP.companies.find(c => first(c.name).length >= 4 && first(c.name) === first(name)));
+  if (match) {
+    const cur = getItem(match.key) || {};
+    const extra = [f.roles && "Roles: " + f.roles, f.research && "Research: " + f.research, f.jobsLink && "Jobs: " + f.jobsLink, f.note].filter(Boolean).join("\n");
+    setItem(match.key, {saved: true, status: cur.status || "tovisit", booth: f.booth || cur.booth || "", note: [cur.note, extra].filter(Boolean).join("\n"), kind: "c"});
+    toast(`Saved to ${match.name} in your booth list`);
+  } else {
+    setItem("u" + Date.now(), {kind: "u", name, ...f, saved: true, status: "tovisit"});
+    toast(`Added ${name} to your booth list`);
+  }
+  render();
+}
+
+/* ---------- Venue map ---------- */
+const MAPS = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+function roomsInUse(){
+  const m = new Map();
+  for (const e of E) { const r = canonRoom(e.room); if (!r) continue; if (!m.has(r)) m.set(r, []); m.get(r).push(e); }
+  return m;
+}
+function renderVenue(){
+  const used = roomsInUse();
+  if (!state.mapRoom) state.mapRoom = "";
+  const posterRoom = "Hall 1-4";
+  const cellRooms = (b, lv) => {
+    const rs = [...used.keys()].filter(r => { const i = roomInfo(r); return i && i.b === b && i.lv === lv; });
+    if (b === "exh" && lv === "1") rs.unshift(posterRoom);
+    return [...new Set(rs)].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  };
+  const roomBtn = r => { const n = r === posterRoom ? "posters" : (used.get(r)||[]).length; return `<button class="room used${state.mapRoom===r?" sel":""}" data-room="${esc(r)}"><b>${esc(r)}</b><i>${n}</i></button>`; };
+  let grid = `<div class="vgrid"><div></div>${BUILDINGS.map(b=>`<div class="hd" style="--bc:var(${b.c})">${esc(b.name)}<small>${esc(b.note)}</small></div>`).join("")}`;
+  for (const lv of LEVELS) {
+    grid += `<div class="lv">${lv==="G"?"G":"L"+lv}</div>`;
+    for (const b of BUILDINGS) {
+      const rs = cellRooms(b.id, lv), fixed = (FIXED[b.id][lv]||[]);
+      grid += rs.length || fixed.length ? `<div class="vcell">${rs.map(roomBtn).join("")}${fixed.map(f=>`<span class="misc">${esc(f)}</span>`).join("")}</div>` : `<div class="vcell none"></div>`;
+    }
+  }
+  grid += `</div>`;
+
+  // site sketch: north is up; Cockle Bay north, Darling Drive and light rail west, Tumbalong Park east
+  const site = `<svg class="site" viewBox="0 0 720 300" role="img" aria-label="Sketch of the ICC Sydney site, not to scale">
+    <rect x="0" y="0" width="720" height="300" fill="var(--bg)"/>
+    <rect x="20" y="10" width="680" height="34" rx="6" fill="var(--accent-soft)"/><text x="360" y="32" text-anchor="middle" class="sm">Cockle Bay · Darling Harbour (north) · city centre to the east</text>
+    <line x1="60" y1="60" x2="60" y2="290" stroke="var(--faint)" stroke-width="3" stroke-dasharray="6 5"/><text x="70" y="285" class="sm">Darling Drive · light rail</text>
+    <circle cx="60" cy="96" r="6" fill="var(--g-oral)"/><text x="70" y="100" class="sm">Convention stop</text>
+    <circle cx="60" cy="196" r="6" fill="var(--g-oral)"/><text x="70" y="200" class="sm">Exhibition Centre stop</text>
+    <rect x="180" y="60" width="150" height="80" rx="8" fill="var(--surface)" stroke="var(--g-tut)" stroke-width="2"/><text x="255" y="96" text-anchor="middle" class="lbl">Convention</text><text x="255" y="114" text-anchor="middle" class="lbl">Centre</text><text x="255" y="130" text-anchor="middle" class="sm">theatres · ballrooms</text>
+    <rect x="180" y="152" width="150" height="104" rx="8" fill="var(--surface)" stroke="var(--g-poster)" stroke-width="2"/><text x="255" y="192" text-anchor="middle" class="lbl">Exhibition</text><text x="255" y="210" text-anchor="middle" class="lbl">Centre</text><text x="255" y="228" text-anchor="middle" class="sm">posters L1 · expo L4</text>
+    <rect x="350" y="200" width="150" height="80" rx="8" fill="var(--surface)" stroke="var(--g-talk)" stroke-width="2"/><text x="425" y="234" text-anchor="middle" class="lbl">TikTok Ent.</text><text x="425" y="252" text-anchor="middle" class="lbl">Centre</text><text x="425" y="268" text-anchor="middle" class="sm">big keynote theatre</text>
+    <rect x="350" y="60" width="200" height="120" rx="60" fill="var(--sunken)"/><text x="450" y="118" text-anchor="middle" class="sm">Tumbalong Park</text>
+    <text x="515" y="250" class="sm">Tumbalong Blvd</text><text x="700" y="290" text-anchor="end" class="sm">Chinatown · Haymarket (south-east)</text>
+    <text x="255" y="54" text-anchor="middle" class="sm">main entrance ↓</text>
+  </svg>`;
+
+  const sel = state.mapRoom;
+  let list = "";
+  if (sel) {
+    const info = roomInfo(sel);
+    const evs = (used.get(sel)||[]).slice().sort((a,b)=>(a.start||"").localeCompare(b.start||""));
+    const isPosterHall = sel === posterRoom;
+    list = `<div class="vcard" id="roomlist"><h3>${esc(sel)}</h3><p>${info?esc(info.tip):""}</p>
+      ${isPosterHall ? `<p>All six main-conference poster sessions (Tue–Thu, 10:00–13:00 and 17:00–20:00) are here. Open a day in Day by day to see the sessions.</p>` : ""}
+      ${evs.length ? `<div class="list">${evs.map(e=>eventCard(e)).join("")}</div>` : (isPosterHall ? "" : `<p>No events listed in this room.</p>`)}</div>`;
+  }
+
+  return `<div class="listhead"><div><h2>Venue map</h2><p>ICC Sydney is three connected buildings in a row. Find a room by building and floor below; the number on each room is how many NeurIPS events use it. Click a room to list them. This is a simplified plan drawn from ICC Sydney's levels map, not to scale.</p></div></div>
+  <div class="venue">
+    <div class="vcard"><h3>Getting there</h3>
+      <dl class="vfacts">
+        <dt>Address</dt><dd>ICC Sydney, 14 Darling Drive, Sydney NSW 2000 (Darling Harbour) · <a href="${MAPS("ICC Sydney, 14 Darling Drive, Sydney NSW 2000")}" target="_blank" rel="noopener">Open in Google Maps ↗</a></dd>
+        <dt>Light rail</dt><dd>L1 line: <b>Convention</b> stop (closest to the Convention Centre) and <b>Exhibition Centre</b> stop (closest to the poster halls).</dd>
+        <dt>Entrances</dt><dd>Convention Centre: main entrance at the north end near Cockle Bay; taxi drop-off at Iron Wharf Place. Exhibition Centre: main entrance next to the Convention Centre, second entrance near the TikTok Entertainment Centre and Moriarty Walk. TikTok Entertainment Centre: Tumbalong Boulevard, opposite the Chinese Garden of Friendship.</dd>
+        <dt>Inside</dt><dd>The buildings connect through the level 2 pedestrian concourse. Room codes tell you where to go: <b>C3.3</b> is Convention Centre level 3, <b>E5.4</b> is Exhibition Centre level 5.</dd>
+        <dt>NeurIPS</dt><dd>Posters: Halls 1–4, Exhibition Centre level 1. Expo hall: Halls 5–7, Exhibition Centre level 4 (open Mon 7 – Thu 10 Dec).</dd>
+      </dl>
+      <div class="links">
+        <a href="https://iccsydney.com.au/wp-content/uploads/2023/06/venue-levels-map.pdf" target="_blank" rel="noopener">ICC Sydney levels map (PDF) ↗</a>
+        <a href="https://www.iccsydney.com.au/venue-information/entrance-and-venue-levels" target="_blank" rel="noopener">Entrances &amp; levels ↗</a>
+        <a href="https://neurips.cc/Conferences/2026/VenueInformation" target="_blank" rel="noopener">NeurIPS venue information ↗</a>
+      </div>
+    </div>
+    <div class="vcard"><h3>Site layout</h3>${site}<p>North is up. Sketch only, for orientation.</p></div>
+    <div class="vcard"><h3>Rooms by building and floor</h3><div class="vgrid-wrap">${grid}</div></div>
+    ${list}
+  </div>`;
+}
+
+/* ---------- Main render ---------- */
+function render(){ if (["ask","recs","foryou","companies"].includes(state.tab)) state.tab = "day";
+  if (!DATA) return;
+  const main = $("#main"), re = hlRegex();
+  let html = "";
+  if (state.tab === "prep") html = renderPrep();
+  else if (state.tab === "notes") html = renderNotes();
+  else if (state.tab === "ask") html = renderAsk();
+  else if (state.tab === "day") html = renderDay();
+  else if (state.tab === "recs") html = renderRecs();
+  else if (state.tab === "foryou" || state.tab === "all") {
+    let base = state.tab === "foryou" ? P.filter(isForYou) : P;
+    const catCounts = {}; for (const p of P) if (p.cur) catCounts[p.cur.cat] = (catCounts[p.cur.cat]||0) + 1;
+    if (state.tab === "foryou" && state.catFilter) base = base.filter(p => p.cur && p.cur.cat === state.catFilter);
+    const arr = sortPapers(filterPapers(base));
+    const title = state.tab === "foryou" ? "Picked for your research" : "All papers in Sydney";
+    const sub = state.tab === "foryou"
+      ? `Claude's picks come first, ordered by your priorities: linking timepoints with dynamic models, then counterfactuals (control vs drug), multimodal transport, interpretable dynamics and interpretable OT, then general method upgrades. After them, everything else ranked by keyword match. Filter by study type below.`
+      : `Every main-track paper presented in Sydney. Sort by relevance to see your interests first.`;
+    html = `<div class="listhead"><div><h2>${title}</h2><p>${sub} <span class="mono">${arr.length.toLocaleString()} shown</span></p></div>${sortControl()}</div>${state.tab==="foryou"?catChips(catCounts):""}${state.tab==="foryou"&&state.catFilter?`<p class="hint" style="font-size:.85rem">${esc(RECS.cats[state.catFilter].note)}</p>`:""}${activeFilterChips()}${listBlock(arr, re)}`;
+  } else if (state.tab === "saved") {
+    const savedP = P.filter(p => getItem(p.key)?.saved || getItem(p.key)?.note);
+    const arr = sortPapers(filterPapers(savedP));
+    const savedE = E.filter(e => getItem(e.key)?.saved).sort((a,b)=>(a.start||"").localeCompare(b.start||""));
+    html = `<div class="listhead"><div><h2>Saved</h2><p>Your starred papers and events, with notes. <span class="mono">${savedP.length} papers · ${savedE.length} events</span></p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${sortControl()}<button class="iconbtn" id="copyMd">Copy as Markdown</button><button class="iconbtn" id="dlCsv" hidden>Download CSV</button></div></div>
+      ${savedP.length+savedE.length ? "" : `<div class="empty"><b>Nothing saved yet</b>Tap the star on any paper or event. It will show here and in My schedule.</div>`}
+      ${arr.length ? listBlock(arr, re) : ""}
+      ${savedE.length ? `<h3 style="font-family:var(--f-display);margin:12px 0 0">Events</h3><div class="list">${savedE.map(e=>eventCard(e)).join("")}</div>` : ""}`;
+    claudeDownloads().then(d => { const b = $("#dlCsv"); if (b && d) b.hidden = false; });
+  } else if (state.tab === "schedule") {
+    html = renderSchedule();
+  } else if (state.tab === "companies") {
+    html = renderCompanies();
+  } else if (state.tab === "venue") {
+    html = renderVenue();
+  } else if (state.tab === "events") {
+    const arr = E.filter(e => (!state.evGroup || e.g === state.evGroup) && matchQ(e.hay));
+    if (state.sort === "score") arr.sort((a,b)=>b.score-a.score || (a.start||"").localeCompare(b.start||""));
+    else arr.sort((a,b)=>(a.start||"").localeCompare(b.start||""));
+    html = `<div class="listhead"><div><h2>Talks, tutorials &amp; workshops</h2><p>Invited talks, tutorials, workshops, competitions, oral sessions, expo and community events in Sydney, with time and room. <span class="mono">${arr.length} shown</span></p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><label class="sort">Kind <select id="evGroup"><option value="">Everything</option>${GROUPS.filter(g=>g.id!=="poster").map(g=>`<option value="${g.id}"${g.id===state.evGroup?" selected":""}>${esc(g.label)}</option>`).join("")}</select></label>
+      <label class="sort">Sort <select id="sort"><option value="time"${state.sort!=="score"?" selected":""}>Time</option><option value="score"${state.sort==="score"?" selected":""}>Relevance to me</option></select></label></div></div>
+      ${arr.length ? `<div class="list">${arr.map(e=>eventCard(e)).join("")}</div>` : `<div class="empty"><b>No events match</b>Try another kind or clear the search.</div>`}`;
+  }
+  main.innerHTML = html;
+  if (state.tab === "ask") setTimeout(() => { const last = $("#gLog") && $("#gLog").lastElementChild; (last || $("#gq"))?.scrollIntoView({block: last ? "start" : "end"}); window.scrollBy(0, -(document.querySelector(".top").offsetHeight + 12)); }, 30);
+  document.documentElement.style.setProperty("--toph", document.querySelector(".top").offsetHeight + "px");
+}
+const OPEN = new Set(LS.get("openCards", []));
+document.addEventListener("toggle", ev => { const d = ev.target; if (d.classList && d.classList.contains("pcard")) { d.open ? OPEN.add(d.id) : OPEN.delete(d.id); LS.set("openCards", [...OPEN]); } }, true);
+const cardTools = `<div class="blockfoot"><button class="btn" data-cardsall="1">Expand all</button><button class="btn" data-cardsall="0">Collapse all</button></div>`;
+const prepFor = id => ((DATA && DATA.prep && DATA.prep.preps) || []).find(p => p.event === String(id));
+const prepChip = e => prepFor(e.id) ? `<button class="prepchip" data-prep="${esc(prepFor(e.id).id)}">Prep notes</button>` : "";
+function renderPrep(){
+  const ps = (DATA.prep && DATA.prep.preps) || [];
+  const head = `<div class="listhead"><div><h2>Prep before sessions</h2><p>Primers written before sessions: the big picture, a warm-up on what you need to know, and an intuition for each scheduled part.</p></div></div>`;
+  if (!ps.length) return head + `<div class="empty"><b>Nothing here yet</b></div>`;
+  return head + cardTools + `<div class="list">${ps.map(p => { const ev = evById.get(p.event); return `<details class="tnote pcard" id="prep-${esc(p.id)}"${OPEN.has("prep-" + p.id) ? " open" : ""}><summary>
+    <div class="meta"><span class="badge g" style="--gc:var(--g-tut)">${ev ? esc(typeLabel(ev.type)) : "Session"}</span><span class="where">${esc(ev && ev.start ? fmtWhen(ev) : p.when)}</span><span class="where">${esc((ev && ev.room) || p.room || "")}</span></div>
+    <h3>${esc(p.title)}</h3><div class="authors">${esc(p.speakers || "")}</div></summary>
+    <div class="tldr">${md(p.big)}</div>
+    ${p.warmup ? `<div class="tsec"><h4>Warm-up: what you need first</h4>${p.warmup.map(([h, b]) => `<div class="msg"><p><b>${esc(h)}.</b> ${md(b).replace(/^<p>|<\/p>$/g, "")}</p></div>`).join("")}</div>` : ""}
+    ${(p.parts || []).map(pt => `<div class="tsec"><h4>${esc(pt.part)} · ${esc(pt.speaker)}</h4>${pt.topics.map(t => `<div class="ptopic"><div><b class="code">${esc(t.code)}</b><b>${esc(t.title)}</b></div>${t.sub ? `<div class="sub">${esc(t.sub)}</div>` : ""}<div class="msg">${md(t.intuition)}</div></div>`).join("")}</div>`).join("")}
+    ${p.prep ? `<div class="tsec"><h4>Before you go in</h4><div class="msg">${md(p.prep.map(x => "- " + x).join("\n"))}</div></div>` : ""}
+    ${p.glossary ? `<div class="tsec"><h4>Glossary</h4><div class="msg">${md(p.glossary.map(([a, b]) => "- **" + a + "**: " + b).join("\n"))}</div></div>` : ""}
+    ${p.fa ? `<div class="tsec"><h4 lang="fa">خلاصه‌ی فارسی</h4>${faBlock(p.fa)}</div>` : ""}
+    <div class="blockfoot">${ev ? `<button class="btn" data-ekey="${ev.key}">Open the session</button>` : ""}${p.source ? `<a class="btn" href="${esc(p.source)}" target="_blank" rel="noopener" style="text-decoration:none;color:var(--ink)">Official schedule ↗</a>` : ""}</div>
+  </details>`; }).join("")}</div>`;
+}
+function renderNotes(){
+  const ns = ((DATA.notes || {}).notes || []).slice().sort((a, b) => (b.added || "").localeCompare(a.added || ""));
+  const head = `<div class="listhead"><div><h2>Takeaways</h2><p>Notes from talks and posters at NeurIPS 2026 Sydney: the story, each slide or poster explained in plain language, a glossary and a Farsi summary. Tap a slide photo to open it full size.</p></div></div>`;
+  if (!ns.length) return head + `<div class="empty"><b>No notes yet</b></div>`;
+  const q = terms();
+  const list = ns.filter(n => !q.length || q.every(t => JSON.stringify(n).toLowerCase().includes(t)));
+  return head + cardTools + `<div class="list">${list.map(n => {
+    const ev = E.find(e => n.match && e.title.includes(n.match));
+    return `<details class="tnote pcard" id="note-${esc(n.id)}"${OPEN.has("note-" + n.id) ? " open" : ""}><summary>
+      <div class="meta"><span class="badge g" style="--gc:var(--g-expo)">${esc(n.kind || "Talk")}</span><span class="where">${esc(fmtDay(n.day, true))} · ${esc(n.time || "")}</span>${ev && ev.room ? `<span class="where">${esc(ev.room)}</span>` : ""}<span>${esc(n.speaker || "")}</span></div>
+      <h3>${esc(n.title)}</h3></summary>
+      <div class="tldr">${md(n.tldr || "")}</div>
+      ${(n.sections || []).map(s => `<div class="tsec"><h4>${esc(s.h)}</h4>${s.img ? `<div class="timgs">${s.img.map(i => `<a href="notes/${esc(i)}" target="_blank" rel="noopener"><img src="notes/${esc(i)}" alt="Slide photo: ${esc(s.h)}" loading="lazy"></a>`).join("")}</div>` : ""}<div class="msg">${md(s.b)}</div></div>`).join("")}
+      ${n.fa ? `<div class="tsec"><h4 lang="fa">خلاصه‌ی فارسی</h4>${faBlock(n.fa)}</div>` : ""}
+      <div class="blockfoot">${ev ? `<button class="btn" data-ekey="${ev.key}">Open the event</button>` : ""}${n.prep ? `<button class="btn" data-prep="${esc(n.prep)}">Open the prep notes</button>` : ""}${(n.links || []).map(([t, u]) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener" style="text-decoration:none;color:var(--ink)">${esc(t)} ↗</a>`).join("")}</div>
+    </details>`; }).join("")}</div>`;
+}
+const DAYST = LS.get("schedDays", {});
+document.addEventListener("click", ev => { const s = ev.target.closest && ev.target.closest("summary"); const d = s && s.parentElement; if (d && d.classList.contains("dcard")) setTimeout(() => { DAYST[d.dataset.day] = d.open; LS.set("schedDays", DAYST); }); });
+function renderSchedule(){
+  const rows = [];
+  for (const [k, it] of items) {
+    if (!it.saved) continue;
+    const x = k[0] === "p" ? byId.get(k.slice(1)) : evById.get(k.slice(1));
+    if (!x) continue;
+    rows.push({k, x, st: startOf(x), en: endOf(x), paper: k[0]==="p"});
+  }
+  if (!rows.length) return `<div class="listhead"><div><h2>My schedule</h2><p>Your saved papers and events, laid out by day and time slot.</p></div></div><div class="empty"><b>Your schedule is empty</b>Save papers or events with the star and they will appear here, grouped by day and time.</div>`;
+  rows.sort((a,b)=>(a.st?+new Date(a.st):Infinity)-(b.st?+new Date(b.st):Infinity));
+  const byDay = new Map();
+  for (const r of rows) { const d = r.st ? dayKey(r.st) : "tba"; if (!byDay.has(d)) byDay.set(d, []); byDay.get(d).push(r); }
+  let html = `<div class="listhead"><div><h2>My schedule</h2><p>Saved items by day in Sydney time, with the room for each. Items in the same slot are grouped so you can see clashes and how many posters to visit at once.</p></div><button class="iconbtn" id="copyMd">Copy as Markdown</button></div>`;
+  const re = hlRegex();
+  html += `<div class="daybar sticky" role="group" aria-label="Jump to day">${[...byDay.keys()].map(k => `<button class="daybtn${k===dayKey(new Date().toISOString())?" today":""}" data-sjump="${k}"><b>${k==="tba"?"TBA":esc(fmtDay(k))}</b><span>${byDay.get(k).length} saved</span></button>`).join("")}<button class="daybtn" data-sall="1"><b>Open all</b><span>days</span></button><button class="daybtn" data-sall="0"><b>Fold all</b><span>days</span></button></div>`;
+  for (const [key, list] of byDay) {
+    const tdy = dayKey(new Date().toISOString()), dOpen = DAYST[key] ?? (key === "tba" || key >= tdy);
+    html += `<details class="day dcard" id="sday-${key}" data-day="${key}"${dOpen ? " open" : ""}><summary><h3>${key==="tba" ? "Time to be announced" : esc(fmtDay(key, true))}${key===tdy?` <span class="nowtag">Today</span>`:""}</h3><span class="mono" style="font-size:.78rem;color:var(--muted)">${list.length} item${list.length===1?"":"s"}</span></summary>`;
+    const slots = new Map();
+    for (const r of list) { const s = (r.st?+new Date(r.st):"") + "|" + (r.en?+new Date(r.en):""); if (!slots.has(s)) slots.set(s, []); slots.get(s).push(r); }
+    for (const [, rs] of slots) {
+      const r0 = rs[0];
+      const rooms = [...new Set(rs.map(r=>r.paper ? r.x.r : r.x.room).filter(Boolean))];
+      html += `<div class="slot"><div class="when">${r0.st ? fmtTime(r0.st)+"–"+fmtTime(r0.en) : "—"}${rooms.length?`<div>${esc(rooms.join(", "))}</div>`:""}${rs.length>1?`<div class="clash">${rs.length} in this slot</div>`:""}</div><div class="stack">${rs.map(r => r.paper ? paperCard(r.x, re) : eventCard(r.x)).join("")}</div></div>`;
+    }
+    html += `</details>`;
+  }
+  return html;
+}
+function refreshStars(){
+  document.querySelectorAll("[data-star]").forEach(b => {
+    const s = !!getItem(b.dataset.star)?.saved;
+    b.setAttribute("aria-pressed", s); b.innerHTML = s ? STAR : STAR_O;
+  });
+  const ds = $("#dStar"); if (ds) { const s = !!getItem(ds.dataset.k)?.saved; ds.setAttribute("aria-pressed", s); ds.innerHTML = (s?STAR:STAR_O).replace("<svg","<svg width=\"16\" height=\"16\"") + (s?" In my schedule":" Add to my schedule"); }
+}
+function updateCounts(){
+  if (!DATA) return;
+  $("#n-foryou").textContent = P.filter(isForYou).length.toLocaleString();
+  $("#n-all").textContent = P.length.toLocaleString();
+  $("#n-saved").textContent = [...items.values()].filter(i=>i.saved).length || "";
+  $("#n-events").textContent = E.length;
+  if (COMP) $("#n-comp").textContent = COMP.companies.length;
+  $("#n-prep").textContent = ((DATA.prep || {}).preps || []).length || "";
+  $("#n-notes").textContent = ((DATA.notes || {}).notes || []).length || "";
+}
+function renderRail(){
+  const counts = {};
+  for (const t of [...TOPICS, MINE]) counts[t.id] = P.filter(p => p.hits[t.id] > 0).length;
+  const list = TOPICS.concat(MINE.res.length ? [MINE] : []);
+  $("#topics").innerHTML = list.map(t => `<div class="topic" style="--c:var(${t.c})" aria-pressed="${t.id==="mine"||!!state.topicsOn[t.id]}">
+      <span class="sw"></span>
+      <button data-topic="${t.id}" style="border:0;background:none;padding:0;text-align:left;color:inherit" ${t.id==="mine"?"disabled":""}>${esc(t.label)}</button>
+      <button class="cnt" data-only="${t.id}" style="border:0;background:none;padding:0;${state.onlyTopic===t.id?"color:var(--accent);font-weight:600":""}" title="List only papers matching this topic">${counts[t.id].toLocaleString()}</button></div>`).join("");
+  const days = [...new Set(P.map(p=>p.day).filter(Boolean))].sort();
+  $("#days").innerHTML = days.map(d => `<button class="chipbtn" data-day="${d}" aria-pressed="${state.days.has(d)}">${fmtDay(d)}</button>`).join("");
+  const sess = [...SESSIONS.values()].sort((a,b)=>+new Date(a.st) - +new Date(b.st));
+  $("#session").innerHTML = `<option value="">Any session</option>` + sess.map(s=>`<option value="${esc(s.s)}"${s.s===state.session?" selected":""}>${esc(sessShort(s.s))} · ${esc(fmtDay(s.day))} ${fmtTime(s.st)}</option>`).join("");
+  document.querySelectorAll("#types [data-d]").forEach(b => b.setAttribute("aria-pressed", state.types.has(b.dataset.d)));
+  $("#hideVisited").setAttribute("aria-pressed", state.hideVisited);
+  $("#railfoot").textContent = `Data from the NeurIPS 2026 schedule and paper pages, collected ${DATA.generated}. All times are Sydney time (AEDT, UTC+11). Rooms and times can change; check the NeurIPS page before you go.`;
+}
+
+/* ---------- Detail drawer ---------- */
+function sameTime(x){
+  const st = startOf(x); if (!st) return [];
+  const a = +new Date(st), b = +new Date(endOf(x));
+  return E.filter(e => e.key !== x.key && e.start && +new Date(e.start) < b && +new Date(e.end) > a && e.g !== "social").sort((p,q)=>q.score-p.score).slice(0, 6);
+}
+function openPaper(key){
+  const p = byId.get(key.slice(1)); if (!p) return;
+  state.open = key;
+  const re = hlRegex(), it = getItem(key) || {};
+  const links = [];
+  if (p.v) links.push(["NeurIPS page (location & updates)", "https://neurips.cc" + p.v]);
+  if (p.o) { links.push(["OpenReview", `https://openreview.net/forum?id=${p.o}`]); links.push(["PDF", `https://openreview.net/pdf?id=${p.o}`]); }
+  for (const m of p.m) links.push([m.n, m.u]);
+  const tq = encodeURIComponent(p.t);
+  links.push(["arXiv search", `https://arxiv.org/search/?query=${tq}&searchtype=title`]);
+  links.push(["Google Scholar", `https://scholar.google.com/scholar?q=${tq}`]);
+  links.push(["Semantic Scholar", `https://www.semanticscholar.org/search?q=${tq}`]);
+  const rel = (p.rel||[]).map(i=>P[i]).filter(Boolean);
+  const sess = SESSIONS.get(p.s);
+  const board = p.pos && p.pos !== "None" ? `Board <b>#${esc(String(p.pos).replace(/^#/,""))}</b>` : "Board number not published yet";
+  drawer(`
+    <div class="dhead"><span class="badge ${p.d}">${DEC[p.d]}</span><button class="idchip" data-copyref="${key}" title="Copy this paper's ID, title and link, to paste into a chat with Claude">P${p.i} ⧉</button><span class="sp"></span>
+      <button class="iconbtn" id="dStar" data-k="${key}" aria-pressed="${!!it.saved}"></button>
+      <button class="iconbtn" id="dClose" aria-label="Close">Close</button></div>
+    <div class="dbody">
+      <h2>${hl(p.t, re)}</h2>
+      <dl class="ww">
+        <dt>When</dt><dd><b>${esc(p.st ? fmtDay(p.day, true) : "To be announced")}</b>${p.st?` · ${fmtTime(p.st)}–${fmtTime(p.en)} AEDT`:""}${isNow(p)?` <span class="nowtag">On now</span>`:""}</dd>
+        <dt>Where</dt><dd><b>${esc(p.r || "Room not listed")}</b>, ${VENUE} · ${board}${roomInfo(p.r)?`<br><span style="color:var(--muted)">${esc(roomInfo(p.r).tip)}</span> · <button class="linkish" data-showroom="${esc(canonRoom(p.r))}">Show on venue map</button>`:""}</dd>
+        <dt>Session</dt><dd><button class="linkish" data-gosession="${esc(p.s)}">${esc(sessShort(p.s)||"—")}</button>${sess?` <span style="color:var(--muted)">· ${sess.papers.length.toLocaleString()} posters, ${sess.papers.filter(isForYou).length} match your interests</span>`:""}</dd>
+        ${p.os?`<dt>Oral talk</dt><dd><b>${esc(sessShort(p.os.s))}</b>${p.os.st?` · ${esc(fmtDay(dayKey(p.os.st), true))} ${fmtTime(p.os.st)}–${fmtTime(p.os.en)}`:""}${p.os.room?` · ${esc(p.os.room)}`:""}${p.os.url?` · <a href="${esc(p.os.url)}" target="_blank" rel="noopener">track page ↗</a>`:""}</dd>`
+          : p.d==="O"?`<dt>Oral</dt><dd>Also presented as an oral talk. Oral sessions run 15:30–16:30, Tue–Thu; the NeurIPS page shows which track and room.</dd>`:""}
+        ${p.d==="S"?`<dt>Spotlight</dt><dd>Selected as a spotlight paper.</dd>`:""}
+        <dd class="note">Find it in ${esc(p.r || "the poster hall")} during this session. The NeurIPS page will show the board number once it is assigned.</dd>
+      </dl>
+      ${p.score>0?`<div class="tags">${topicTags(p)}</div>`:""}
+      ${REC.get(key)||REC.get(key+":oral")?`<div class="whybox"><b>Why Claude recommends it${p.cur && RECS.cats ? " · " + esc(RECS.cats[p.cur.cat].label) : ""}</b>${esc((REC.get(key)||REC.get(key+":oral")).why)}</div>`:""}
+      <div class="sec"><h3>Abstract</h3>${p.ab?`<p class="abstract">${hl(p.ab, re)}</p>`:`<p class="abstract" style="color:var(--muted)">The abstract was not available when this page was built. Open it on OpenReview.</p>`}</div>
+      <div class="sec"><h3 lang="fa">خلاصه‌ی فارسی</h3><div id="faBox">${faSection(p)}</div></div>
+      ${askSection(key)}
+      <div class="sec"><h3>Authors (${p.a.length})</h3><ul class="alist">${p.a.map(a=>`<li><button data-author="${esc(a[0])}">${esc(a[0])}</button>${a[1]?` <span>· ${esc(a[1])}</span>`:""}</li>`).join("")}</ul></div>
+      <div class="sec"><h3>Links</h3><div class="links">${links.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}</div></div>
+      <div class="sec"><h3>Your plan</h3><div class="statusrow">
+        <button class="chipbtn" data-status="" aria-pressed="${!it.status}">No plan</button>
+        <button class="chipbtn" data-status="tovisit" aria-pressed="${it.status==="tovisit"}">To visit</button>
+        <button class="chipbtn" data-status="visited" aria-pressed="${it.status==="visited"}">Visited</button></div></div>
+      <div class="sec note"><h3><label for="note">Notes</label></h3><textarea id="note" placeholder="Questions for the authors, how it connects to your work…">${esc(it.note||"")}</textarea></div>
+      ${rel.length?`<div class="sec"><h3>Related papers in Sydney</h3><div class="rel">${rel.map(r=>`<button data-rel="${r.key}"><b>${esc(r.t)}</b><span>${DEC[r.d]} · ${esc(fmtWhen(r))} · ${esc(r.r)} · ${esc(sessShort(r.s))}</span></button>`).join("")}</div></div>`:""}
+    </div>`, key);
+  document.querySelectorAll(".card.open").forEach(c=>c.classList.remove("open"));
+  document.querySelector(`.card[data-key="${key}"]`)?.classList.add("open");
+}
+function openEvent(key){
+  const e = evById.get(key.slice(1)); if (!e) return;
+  state.open = key;
+  const it = getItem(key) || {}, re = hlRegex();
+  const links = [e.url ? ["NeurIPS page (full details)", e.url] : null, ...e.links.map(l=>[l.name, l.url])].filter(Boolean);
+  const also = sameTime(e);
+  const roleLabel = /ws|tut|comm/.test(e.g) ? "Organizers" : "Speakers";
+  drawer(`
+    <div class="dhead"><span class="badge g" style="--gc:var(${G[e.g].c})">${esc(typeLabel(e.type))}</span><button class="idchip" data-copyref="${key}" title="Copy this event's ID, title and link">E${e.id} ⧉</button><span class="sp"></span>
+      <button class="iconbtn" id="dStar" data-k="${key}" aria-pressed="${!!it.saved}"></button>
+      <button class="iconbtn" id="dClose">Close</button></div>
+    <div class="dbody">
+      <h2>${hl(e.title, re)}</h2>
+      <dl class="ww">
+        <dt>When</dt><dd><b>${esc(e.start ? fmtDay(e.day, true) : "To be announced")}</b>${e.start?` · ${fmtTime(e.start)}–${fmtTime(e.end)} AEDT`:""}${isNow(e)?` <span class="nowtag">On now</span>`:""}</dd>
+        <dt>Where</dt><dd><b>${esc(e.room || "Room not listed yet")}</b>, ${VENUE}${roomInfo(e.room)?`<br><span style="color:var(--muted)">${esc(roomInfo(e.room).tip)}</span> · <button class="linkish" data-showroom="${esc(canonRoom(e.room))}">Show on venue map</button>`:""}</dd>
+        <dt>Kind</dt><dd>${esc(G[e.g].label)}</dd>
+        ${e.room?"":`<dd class="note">The programme has no room for this yet. Check the NeurIPS page closer to the day.</dd>`}
+      </dl>
+      ${e.score>0?`<div class="tags">${topicTags(e)}</div>`:""}
+      ${REC.get(key)?`<div class="whybox"><b>Why Claude recommends it${REC.get(key).tier==="alt"?" (alternative)":""}</b>${esc(REC.get(key).why)}</div>`:""}
+      ${prepFor(e.id)?`<div class="whybox"><b>Prepared for you</b>A pre-session review is ready: big picture, warm-up and an intuition for each part. <button class="linkish" data-prep="${esc(prepFor(e.id).id)}">Read the prep notes</button></div>`:""}
+      <div class="sec"><h3>About</h3>${e.ab?`<p class="abstract">${hl(e.ab, re)}</p>`:`<p class="abstract" style="color:var(--muted)">No description in the programme data. The NeurIPS page has the full details.</p>`}</div>
+      ${askSection(key)}
+      ${e.people.length?`<div class="sec"><h3>${roleLabel}</h3><ul class="alist">${e.people.map(n=>`<li><button data-author="${esc(n)}">${esc(n)}</button></li>`).join("")}</ul></div>`:""}
+      ${e.company ? `<div class="sec"><h3>From ${esc(e.company)}'s invitation email</h3><p class="abstract"><button class="linkish" data-ckey="${e.ckey}">See ${esc(e.company)}: booth, open roles and papers</button></p></div>` : ""}
+      <div class="sec"><h3>Links</h3><div class="links">${links.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("") || `<span class="hint">No programme page; details come from the company's email.</span>`}</div></div>
+      <div class="sec note"><h3><label for="note">Notes</label></h3><textarea id="note" placeholder="Why go, who to meet…">${esc(it.note||"")}</textarea></div>
+      ${also.length?`<div class="sec"><h3>Also on at the same time</h3><div class="rel">${also.map(o=>`<button data-erel="${o.key}"><b>${esc(o.title)}</b><span>${esc(typeLabel(o.type))} · ${fmtTime(o.start)}–${fmtTime(o.end)} · ${esc(o.room||"room TBA")}</span></button>`).join("")}</div></div>`:""}
+    </div>`, key);
+}
+function drawer(inner, key){
+  $("#drawerRoot").innerHTML = `<div class="scrim" id="scrim"></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="Details">${inner}</aside>`;
+  refreshStars();
+  $("#dClose").focus();
+  $("#note").addEventListener("input", ev => setItem(key, {note: ev.target.value, kind:key[0], id:key.slice(1)}, {debounce:true}));
+  const qa = $("#askq");
+  if (qa) qa.addEventListener("keydown", ev => { if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); sendAsk(key); } });
+  sampler().then(sm => { const a = $("#askBox"); if (a && !sm) a.querySelector(".hint").innerHTML = askUnavailable(key); });
+}
+function closeDrawer(){
+  $("#drawerRoot").innerHTML = ""; const k = state.open; state.open = null;
+  document.querySelectorAll(".card.open").forEach(c=>c.classList.remove("open"));
+  if (k) document.querySelector(`[data-key="${k}"],[data-ekey="${k}"],[data-ckey="${k}"]`)?.focus();
+}
+
+/* ---------- Export ---------- */
+function savedRows(){
+  const rows = [];
+  for (const [k, it] of items) {
+    if (!it.saved && !it.note) continue;
+    const x = k[0]==="p" ? byId.get(k.slice(1)) : evById.get(k.slice(1));
+    if (!x) continue;
+    rows.push({k, it, x, st: startOf(x)||"~"});
+  }
+  return rows.sort((a,b)=>(a.st==="~"?Infinity:+new Date(a.st))-(b.st==="~"?Infinity:+new Date(b.st)));
+}
+function markdown(){
+  const lines = ["# NeurIPS 2026 Sydney · my list", ""];
+  for (const {k, it, x} of savedRows()) {
+    const paper = k[0]==="p";
+    const url = paper ? "https://neurips.cc"+x.v : x.url;
+    lines.push(`- **${paper ? x.t : x.title}** (${paper ? DEC[x.d] : typeLabel(x.type)}, ${fmtWhen(x)}, ${paper ? x.r + ", " + sessShort(x.s) : (x.room||"room TBA")})`);
+    lines.push(`  ${paper ? x.a.map(a=>a[0]).join(", ") : x.people.join(", ")}`);
+    lines.push(`  ${url}`);
+    if (it.status) lines.push(`  Status: ${it.status==="visited"?"visited":"to visit"}`);
+    if (it.note) lines.push(`  Note: ${it.note.replace(/\n+/g," ")}`);
+  }
+  return lines.join("\n");
+}
+function csv(){
+  const q = s => `"${String(s??"").replace(/"/g,'""')}"`;
+  const out = [["title","type","day","start","end","room","session","authors","link","status","note"].join(",")];
+  for (const {k, it, x} of savedRows()) {
+    const paper = k[0]==="p", st = startOf(x), en = endOf(x);
+    out.push([paper?x.t:x.title, paper?DEC[x.d]:typeLabel(x.type), st?fmtDay(dayKey(st)):"", fmtTime(st), fmtTime(en), paper?x.r:x.room, paper?sessShort(x.s):"", paper?x.a.map(a=>a[0]).join("; "):x.people.join("; "),
+      paper?"https://neurips.cc"+x.v:x.url, it.status||"", it.note||""].map(q).join(","));
+  }
+  return out.join("\n");
+}
+let dlPromise = null;
+function claudeDownloads(){ if (!dlPromise) dlPromise = (window.claude && window.claude.use) ? window.claude.use("downloads").catch(()=>null) : Promise.resolve(null); return dlPromise; }
+function toast(t){ $("#toastRoot").innerHTML = `<div class="toast" role="status">${esc(t)}</div>`; clearTimeout(toast.t); toast.t = setTimeout(()=>$("#toastRoot").innerHTML="", 2600); }
+
+/* ---------- Events ---------- */
+function syncMore(){ const b = document.querySelector(`#tabs [data-tab="${state.tab}"]`); if (b && b.classList.contains("sec2")) { $("#tabs").classList.add("showmore"); $("#moreTabs").textContent = "Less ▴"; } }
+function setTab(t){ if (["ask","recs","foryou","companies"].includes(t)) t = "day"; state.tab = t; setTimeout(syncMore); state.limit = 50; LS.set("tab2", t); document.querySelectorAll("#tabs [data-tab]").forEach(b=>b.setAttribute("aria-selected", b.dataset.tab===t)); render(); window.scrollTo({top:0}); }
+function toggleStar(k){
+  const now = !getItem(k)?.saved;
+  setItem(k, {saved: now, kind:k[0], id:k.slice(1)});
+  refreshStars();
+  toast(now ? "Added to My schedule" : "Removed from My schedule");
+  if (["saved","schedule"].includes(state.tab)) render();
+}
+document.addEventListener("click", async ev => {
+  const t = ev.target.closest("button,article,.mrow,.scrim");
+  if (!t) return;
+  const ds = t.dataset;
+  if (ds.star) { ev.stopPropagation(); toggleStar(ds.star); return; }
+  if (t.id === "dStar") { toggleStar(ds.k); return; }
+  if (t.id === "dClose" || t.id === "scrim") { closeDrawer(); return; }
+  if (ds.key) { openPaper(ds.key); return; }
+  if (ds.ekey) { openEvent(ds.ekey); return; }
+  if (ds.rel) { openPaper(ds.rel); return; }
+  if (ds.erel) { openEvent(ds.erel); return; }
+  if (ds.tab) { setTab(ds.tab); return; }
+  if (t.id === "addTop") {
+    let n = 0;
+    for (const it of RECS.items) if (it.tier === "must" || it.tier === "top") { const k = (it.k==="e"?"e":"p") + it.id; if (!getItem(k)?.saved) { setItem(k, {saved:true, kind:k[0], id:it.id}); n++; } }
+    refreshStars(); toast(n ? `Added ${n} items to My schedule` : "They are already in My schedule"); return;
+  }
+  if (ds.cat) { state.catFilter = state.catFilter === ds.cat ? "" : ds.cat; state.limit = 50; render(); return; }
+  if (ds.genfa) { genFa(ds.genfa); return; }
+  if (ds.copyref) { copyText(refText(ds.copyref), `Copied ${itemRef(ds.copyref)} with its title and link`); return; }
+  if (ds.sjump) { const d = document.getElementById("sday-" + ds.sjump); if (d) { d.open = true; DAYST[ds.sjump] = true; LS.set("schedDays", DAYST); const y = d.getBoundingClientRect().top + window.scrollY - (document.querySelector(".top").offsetHeight + 80); window.scrollTo({top: y, behavior: "smooth"}); } return; }
+  if (ds.sall) { document.querySelectorAll(".dcard").forEach(d => { d.open = ds.sall === "1"; DAYST[d.dataset.day] = d.open; }); LS.set("schedDays", DAYST); return; }
+  if (ds.cardsall) { document.querySelectorAll(".pcard").forEach(d => d.open = ds.cardsall === "1"); return; }
+  if (ds.prep) { ev.stopPropagation(); OPEN.add("prep-" + ds.prep); LS.set("openCards", [...OPEN]); closeDrawer(); setTab("prep"); document.getElementById("prep-" + ds.prep)?.scrollIntoView({block:"start"}); return; }
+  if (t.id === "moreTabs") { const n = $("#tabs"); n.classList.toggle("showmore"); t.setAttribute("aria-expanded", n.classList.contains("showmore")); t.textContent = n.classList.contains("showmore") ? "Less ▴" : "More ▾"; return; }
+  if (ds.askg) { sendAsk("g", ds.askg); return; }
+  if (t.id === "gSend") { sendAsk("g"); return; }
+  if (ds.askq) { sendAsk(state.open, ds.askq); return; }
+  if (ds.askclear) { chats.set(ds.askclear, []); saveChat(ds.askclear); const L = $(ds.askclear === "g" ? "#gLog" : "#chatLog"); if (L) L.innerHTML = ""; t.remove(); return; }
+  if (t.id === "askSend") { sendAsk(state.open); return; }
+  if (t.id === "goOrals") { document.getElementById("recOrals")?.scrollIntoView({block:"start"}); return; }
+  if (ds.ckey) { openCompany(ds.ckey); return; }
+  if (ds.cgroup) { state.compGroup = state.compGroup === ds.cgroup ? "" : ds.cgroup; render(); return; }
+  if (t.id === "compJobs") { state.compJobsOnly = !state.compJobsOnly; render(); return; }
+  if (t.id === "compUK") { state.compUK = !state.compUK; LS.set("compUK", state.compUK); render(); return; }
+  if (t.id === "extractBtn") { extractEmail(); return; }
+  if (t.id === "saveCo") { saveCompany(); return; }
+  if (ds.cstatus !== undefined) { const k = state.open; setItem(k, {status: ds.cstatus || null, kind: k[0]}); document.querySelectorAll("[data-cstatus]").forEach(b => b.setAttribute("aria-pressed", (b.dataset.cstatus||"") === (ds.cstatus||""))); if (state.tab === "companies") render(); return; }
+  if (ds.delco) { items.delete(ds.delco); persistLocal(); if (dbCol) dbCol.doc(ds.delco).delete().catch(()=>{}); closeDrawer(); render(); toast("Removed from your booth list"); return; }
+  if (ds.showroom !== undefined) { closeDrawer(); state.mapRoom = ds.showroom; setTab("venue"); document.getElementById("roomlist")?.scrollIntoView({block:"start"}); return; }
+  if (ds.room !== undefined) { state.mapRoom = state.mapRoom === ds.room ? "" : ds.room; render(); if (state.mapRoom) document.getElementById("roomlist")?.scrollIntoView({block:"nearest"}); return; }
+  if (ds.pickday) { state.day = ds.pickday; LS.set("day", state.day); render(); return; }
+  if (ds.dgroup) { state.dayGroups.has(ds.dgroup) ? state.dayGroups.delete(ds.dgroup) : state.dayGroups.add(ds.dgroup); render(); return; }
+  if (t.id === "dayMatch") { state.dayMatchOnly = !state.dayMatchOnly; render(); return; }
+  if (ds.expand) { state.expanded.has(ds.expand) ? state.expanded.delete(ds.expand) : state.expanded.add(ds.expand); render(); return; }
+  if (ds.gosession !== undefined) { closeDrawer(); state.session = ds.gosession; state.sort = "score"; renderRail(); setTab("all"); return; }
+  if (t.id === "jumpNow") { state.day = dayKey(new Date().toISOString()); render(); document.getElementById("nowrow")?.scrollIntoView({block:"start"}); return; }
+  if (ds.topic) { state.topicsOn[ds.topic] = !state.topicsOn[ds.topic]; LS.set("topicsOn3", state.topicsOn); computeScores(); renderRail(); updateCounts(); render(); return; }
+  if (ds.only) { state.onlyTopic = state.onlyTopic === ds.only ? null : ds.only; renderRail(); if (state.tab!=="all"&&state.tab!=="foryou") setTab("all"); else { state.limit=50; render(); } return; }
+  if (ds.d && t.closest("#types")) { state.types.has(ds.d) ? state.types.delete(ds.d) : state.types.add(ds.d); renderRail(); state.limit=50; render(); return; }
+  if (ds.day) { state.days.has(ds.day) ? state.days.delete(ds.day) : state.days.add(ds.day); renderRail(); state.limit=50; render(); return; }
+  if (t.id === "hideVisited") { state.hideVisited = !state.hideVisited; renderRail(); render(); return; }
+  if (ds.clear) {
+    const c = ds.clear;
+    if (c==="topic") state.onlyTopic=null; if (c==="type") state.types.delete(ds.v); if (c==="day") state.days.delete(ds.v);
+    if (c==="session") state.session=""; if (c==="q") { state.q=""; $("#q").value=""; }
+    renderRail(); render(); return;
+  }
+  if (ds.status !== undefined) {
+    const k = state.open; setItem(k, {status: ds.status || null, kind:"p", id:k.slice(1)});
+    document.querySelectorAll("[data-status]").forEach(b=>b.setAttribute("aria-pressed", (b.dataset.status||"") === (ds.status||"")));
+    const c = document.querySelector(`.card[data-key="${k}"]`); if (c) c.outerHTML = paperCard(byId.get(k.slice(1)), hlRegex());
+    return;
+  }
+  if (ds.author) { closeDrawer(); state.q = ds.author; $("#q").value = state.q; setTab(state.tab === "events" ? "events" : "all"); return; }
+  if (t.id === "more") { state.limit += 50; render(); return; }
+  if (t.id === "ftoggle") { const r = $("#rail"); r.classList.toggle("show"); t.setAttribute("aria-expanded", r.classList.contains("show")); return; }
+  if (t.id === "copyMd") {
+    const md = markdown();
+    try { await navigator.clipboard.writeText(md); toast("Copied your list as Markdown"); }
+    catch { const ta = document.createElement("textarea"); ta.value = md; ta.style.cssText="position:fixed;inset:20% 10%;z-index:70;width:80%;height:60%"; document.body.appendChild(ta); ta.select(); toast("Copy blocked here. The text is selected, press Ctrl/Cmd+C"); setTimeout(()=>ta.remove(), 15000); }
+    return;
+  }
+  if (t.id === "dlCsv") {
+    const d = await claudeDownloads(); if (!d) return;
+    try { await d.save({filename:"neurips-2026-sydney-my-list.csv", data: csv()}); toast("CSV ready"); } catch (e) { if (e?.code !== "declined") toast("Download did not start"); }
+    return;
+  }
+});
+document.addEventListener("keydown", ev => {
+  if (ev.target.id === "gq" && ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); sendAsk("g"); return; }
+  if (ev.key === "Escape" && $("#drawerRoot").innerHTML) { closeDrawer(); return; }
+  if (ev.key === "Enter" && ev.target.dataset?.key) openPaper(ev.target.dataset.key);
+  if (ev.key === "Enter" && ev.target.dataset?.ekey) openEvent(ev.target.dataset.ekey);
+  if (ev.key === "/" && !["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)) { ev.preventDefault(); $("#q").focus(); }
+});
+document.addEventListener("change", ev => {
+  if (ev.target.id === "sort") { state.sort = ev.target.value; render(); }
+  if (ev.target.id === "session") { state.session = ev.target.value; state.limit=50; render(); }
+  if (ev.target.id === "evGroup") { state.evGroup = ev.target.value; render(); }
+});
+let qT; $("#q").addEventListener("input", ev => { clearTimeout(qT); qT = setTimeout(()=>{ state.q = ev.target.value.trim(); state.limit = 50; render(); }, 160); });
+let kT; $("#kw").value = state.kw; $("#kw").addEventListener("input", ev => { clearTimeout(kT); kT = setTimeout(()=>{ state.kw = ev.target.value; LS.set("kw", state.kw); rebuildMine(); computeScores(); renderRail(); updateCounts(); render(); }, 300); });
+
+/* ---------- Boot ---------- */
+document.querySelectorAll("#tabs [data-tab]").forEach(b=>b.setAttribute("aria-selected", b.dataset.tab===state.tab));
+syncMore();
+connectStore();
+loadData().then(d => {
+  DATA = d; prepare(); prepRecs(); prepCompanies(); rebuildMine(); computeScores(); renderRail(); updateCounts(); render(); openFromHash(); window.addEventListener("hashchange", openFromHash);
+}).catch(err => {
+  $("#main").innerHTML = `<div class="empty"><b>The programme data did not load</b>Reload the page. (${esc(err.message)})</div>`;
+});
+})();
+</script>
+
+</body></html>
